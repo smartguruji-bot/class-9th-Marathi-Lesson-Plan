@@ -1,73 +1,784 @@
-@page {
-      size: 297mm 210mm;
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>इयत्ता 9 वी मराठी (माय-मराठी) - 5E पाठ टाचण जनरेटर | SmartGuruji</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page {
       size: A4 landscape;
       margin: 7mm;
     }
-    #sg9mlpPrintHost {
-      display: none;
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-family: "Mukta", "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif;
     }
+
+    #sg9Mar5eLpRoot, #sg9Mar5eLpRoot * { box-sizing: border-box; }
+    #sg9Mar5eLpRoot {
+      width: 100%;
+      max-width: 1240px;
+      margin: 20px auto;
+      padding: 0 10px;
+      font-family: "Mukta", "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif;
+      color: #1e293b;
+      font-size: 1.2rem;
+      line-height: 1.55;
+    }
+
+    #sg9Mar5eLpRoot .sg9mlp-shell { background: #fff; border: 1px solid #e2e8f0; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 38px rgba(15, 23, 42, .08); }
+    #sg9Mar5eLpRoot .sg9mlp-hero { padding: 28px 20px 24px; text-align: center; color: #fff; background: linear-gradient(135deg, #7c2d12, #b91c1c 55%, #1e1b4b); }
+    #sg9Mar5eLpRoot .sg9mlp-brand { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px; }
+    #sg9Mar5eLpRoot .sg9mlp-logo { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); font-size: 26px; }
+    #sg9Mar5eLpRoot .sg9mlp-brand h2 { margin: 0; color: #fff; font-size: 1.9rem; font-weight: 800; }
+    #sg9Mar5eLpRoot .sg9mlp-hero h3 { margin: 0; color: #fef2f2; font-size: 1.35rem; font-weight: 700; }
+    #sg9Mar5eLpRoot .sg9mlp-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    #sg9Mar5eLpRoot .sg9mlp-tag { padding: 5px 13px; border-radius: 999px; background: rgba(0, 0, 0, .24); border: 1px solid rgba(255, 255, 255, .28); color: #fff; font-size: .9rem; font-weight: 700; }
+
+    #sg9Mar5eLpRoot .sg9mlp-work { padding: 24px; background: #f8fafc; }
+    #sg9Mar5eLpRoot .sg9mlp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    #sg9Mar5eLpRoot .sg9mlp-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px 18px; box-shadow: 0 4px 8px rgba(15, 23, 42, .03); }
+    #sg9Mar5eLpRoot .sg9mlp-full { grid-column: 1 / -1; }
+    #sg9Mar5eLpRoot .sg9mlp-label { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; font-weight: 800; font-size: 1.05rem; color: #0f172a; }
+    #sg9Mar5eLpRoot .sg9mlp-step { padding: 2px 9px; border-radius: 8px; background: #fee2e2; color: #991b1b; font-size: .85rem; font-weight: 800; }
+    #sg9Mar5eLpRoot .sg9mlp-control { width: 100%; padding: 10px 13px; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0f172a; font: 600 1.02rem inherit; }
+    #sg9Mar5eLpRoot .sg9mlp-control:focus { outline: none; border-color: #b91c1c; box-shadow: 0 0 0 3px rgba(185, 28, 28, .15); }
+
+    #sg9Mar5eLpRoot .sg9mlp-modeTabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #sg9Mar5eLpRoot .sg9mlp-tabBtn { padding: 11px 14px; border: 2px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #1e293b; font: 700 1rem inherit; cursor: pointer; transition: .2s; text-align: center; }
+    #sg9Mar5eLpRoot .sg9mlp-tabBtn:hover { border-color: #b91c1c; background: #fef2f2; }
+    #sg9Mar5eLpRoot .sg9mlp-tabBtn.sg9mlp-active { background: linear-gradient(135deg, #b91c1c, #7c2d12); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(185, 28, 28, .22); }
+
+    #sg9Mar5eLpRoot .sg9mlp-lesson-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    #sg9Mar5eLpRoot .sg9mlp-catTabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    #sg9Mar5eLpRoot .sg9mlp-catBtn { padding: 5px 13px; border: 1px solid #94a3b8; border-radius: 20px; background: #fff; color: #1e293b; font: 700 .9rem inherit; cursor: pointer; }
+    #sg9Mar5eLpRoot .sg9mlp-catBtn.sg9mlp-catOn { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+    #sg9Mar5eLpRoot .sg9mlp-selectall { padding: 7px 13px; border: 0; border-radius: 9px; background: #334155; color: #fff; font: 700 .92rem inherit; cursor: pointer; }
+
+    #sg9Mar5eLpRoot .sg9mlp-lessons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    #sg9Mar5eLpRoot .sg9mlp-lesson { display: flex; gap: 9px; align-items: flex-start; padding: 9px 11px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; cursor: pointer; font-size: .96rem; font-weight: 700; line-height: 1.4; color: #0f172a; }
+    #sg9Mar5eLpRoot .sg9mlp-lesson:hover { background: #fef2f2; border-color: #fca5a5; }
+    #sg9Mar5eLpRoot .sg9mlp-lesson input { width: 18px; height: 18px; margin-top: 3px; accent-color: #b91c1c; flex-shrink: 0; }
+    #sg9Mar5eLpRoot .sg9mlp-badge { display: inline-block; padding: 1px 6px; border-radius: 5px; font-size: .76rem; font-weight: 800; margin-right: 4px; }
+    #sg9Mar5eLpRoot .sg9mlp-bGadya { background: #dbeafe; color: #1e40af; }
+    #sg9Mar5eLpRoot .sg9mlp-bPadya { background: #fce7f3; color: #9d174d; }
+    #sg9Mar5eLpRoot .sg9mlp-bGram { background: #dcfce7; color: #166534; }
+
+    #sg9Mar5eLpRoot .sg9mlp-actions { margin-top: 18px; padding: 16px; background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    #sg9Mar5eLpRoot .sg9mlp-btn { width: 100%; padding: 12px; border: 0; border-radius: 10px; color: #fff; font: 800 1.02rem inherit; cursor: pointer; transition: .2s; box-shadow: 0 5px 12px rgba(15, 23, 42, .11); }
+    #sg9Mar5eLpRoot .sg9mlp-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+    #sg9Mar5eLpRoot .sg9mlp-btn:disabled { opacity: .5; cursor: not-allowed; }
+    #sg9Mar5eLpRoot .sg9mlp-generate { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    #sg9Mar5eLpRoot .sg9mlp-preview { background: #2563eb; }
+    #sg9Mar5eLpRoot .sg9mlp-print { background: #059669; }
+
+    #sg9Mar5eLpRoot .sg9mlp-status { display: none; margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-size: 1rem; font-weight: 700; text-align: center; }
+    #sg9Mar5eLpRoot .sg9mlp-ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    #sg9Mar5eLpRoot .sg9mlp-warn { display: block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+    #sg9Mar5eLpRoot .sg9mlp-previewArea { display: none; padding: 24px; background: #e2e8f0; border-top: 1px solid #cbd5e1; overflow-x: auto; }
+    #sg9Mar5eLpRoot .sg9mlp-previewBar { max-width: 297mm; margin: 0 auto 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    #sg9Mar5eLpRoot .sg9mlp-miniTab { padding: 7px 16px; border: 2px solid #94a3b8; border-radius: 50px; background: #fff; color: #1e293b; font: 700 .95rem inherit; cursor: pointer; }
+    #sg9Mar5eLpRoot .sg9mlp-miniTab.sg9mlp-active { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+
+    #sg9Mar5eLpRoot .sg9mlp-sheet {
+      width: 283mm;
+      min-height: 192mm;
+      margin: 0 auto 24px;
+      padding: 8mm 9mm 14mm;
+      background: #fff;
+      color: #000;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+      font-size: 12.5px;
+      line-height: 1.42;
+      position: relative;
+      border: 2px solid #000;
+      outline: 1px solid #000;
+      outline-offset: -5px;
+      page-break-after: always;
+      break-after: page;
+    }
+    #sg9Mar5eLpRoot .sg9mlp-sheet:last-child { page-break-after: auto; break-after: auto; }
+    #sg9Mar5eLpRoot .sg9mlp-docHeader { text-align: center; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 7px; }
+    #sg9Mar5eLpRoot .sg9mlp-school { font-size: 17.5px; font-weight: 800; margin: 0; color: #000; }
+    #sg9Mar5eLpRoot .sg9mlp-subTitle { font-size: 14px; font-weight: 800; margin: 2px 0 5px; color: #000; }
+    #sg9Mar5eLpRoot .sg9mlp-metaGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; text-align: left; font-size: 11.8px; font-weight: 700; padding: 5px 7px; background: #f8fafc; border: 1px solid #334155; border-radius: 4px; margin-top: 4px; color: #000; }
+    #sg9Mar5eLpRoot .sg9mlp-objBox { border: 1px solid #000; padding: 5px 9px; margin: 6px 0 7px; background: #fff; font-size: 12px; color: #000; }
+    #sg9Mar5eLpRoot .sg9mlp-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 4px; }
+    #sg9Mar5eLpRoot .sg9mlp-table th, #sg9Mar5eLpRoot .sg9mlp-table td { border: 1px solid #000; padding: 4px 5px; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; color: #000; font-size: 11.5px; }
+    #sg9Mar5eLpRoot .sg9mlp-table th { background: #e2e8f0; font-weight: 800; text-align: center; }
+    #sg9Mar5eLpRoot .sg9mlp-stageTag { display: inline-block; padding: 1px 5px; border: 1px solid #000; border-radius: 3px; background: #f1f5f9; font-weight: 800; font-size: 10.8px; margin-bottom: 2px; }
+    #sg9Mar5eLpRoot .sg9mlp-dateBox { font-size: 10.8px; font-weight: 700; line-height: 2; }
+    #sg9Mar5eLpRoot .sg9mlp-reflSpace { height: 22px; border-bottom: 1px dotted #64748b; margin-top: 3px; }
+    #sg9Mar5eLpRoot .sg9mlp-signRow { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; padding-top: 12px; border-top: 1.5px solid #000; font-size: 12.2px; font-weight: 800; color: #000; }
+    #sg9Mar5eLpRoot .sg9mlp-signCol { text-align: center; min-width: 190px; }
+    #sg9Mar5eLpRoot .sg9mlp-signLine { height: 34px; border-bottom: 1.5px solid #000; margin-bottom: 4px; }
+    #sg9Mar5eLpRoot .sg9mlp-wsTitle { text-align: center; font-size: 15px; font-weight: 800; text-decoration: underline; margin: 6px 0 9px; }
+    #sg9Mar5eLpRoot .sg9mlp-wsQ { margin: 7px 0 4px; font-size: 13px; font-weight: 700; }
+    #sg9Mar5eLpRoot .sg9mlp-wsLine { height: 23px; border-bottom: 1px dotted #555; margin: 3px 0 8px 14px; }
+    #sg9Mar5eLpRoot .sg9mlp-watermark { position: absolute; right: 10px; bottom: 5px; font-size: 9.5px; color: rgba(0, 0, 0, .45); font-style: italic; font-weight: 800; letter-spacing: .4px; pointer-events: none; }
+
+    @media (max-width: 900px) {
+      #sg9Mar5eLpRoot .sg9mlp-lessons { grid-template-columns: 1fr 1fr; }
+      #sg9Mar5eLpRoot .sg9mlp-actions { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      #sg9Mar5eLpRoot .sg9mlp-grid,
+      #sg9Mar5eLpRoot .sg9mlp-modeTabs,
+      #sg9Mar5eLpRoot .sg9mlp-lessons { grid-template-columns: 1fr; }
+      #sg9Mar5eLpRoot .sg9mlp-full { grid-column: auto; }
+    }
+
+    /* Native Mobile & Desktop A4 Landscape Print Styles */
     @media print {
-      html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #fff !important;
-        width: 283mm !important;
+      * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      body.sg9mlp-printing > *:not(#sg9mlpPrintHost) {
-        display: none !important;
-      }
-      #sg9mlpPrintHost {
-        display: block !important;
+
+      html, body {
         width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
         color: #000 !important;
-        font-family: "Mukta", "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif !important;
-        font-size: 12px !important;
-        line-height: 1.4 !important;
       }
-      #sg9mlpPrintHost * {
-        box-sizing: border-box !important;
+
+      #sg9Mar5eLpRoot {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
-      #sg9mlpPrintHost .sg9mlp-sheet {
+
+      #sg9Mar5eLpRoot .sg9mlp-shell {
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        background: #fff !important;
+      }
+
+      #sg9Mar5eLpRoot .sg9mlp-hero,
+      #sg9Mar5eLpRoot .sg9mlp-work,
+      #sg9Mar5eLpRoot .sg9mlp-previewBar {
+        display: none !important;
+      }
+
+      #sg9Mar5eLpRoot .sg9mlp-previewArea {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 0 !important;
+        background: #fff !important;
+        overflow: visible !important;
+      }
+
+      #sg9Mar5eLpRoot .sg9mlp-sheet {
         width: 100% !important;
         min-height: 186mm !important;
         margin: 0 !important;
         padding: 7mm 8mm 13mm !important;
-        background: #fff !important;
-        color: #000 !important;
-        position: relative !important;
+        box-shadow: none !important;
         border: 2px solid #000 !important;
         outline: 1px solid #000 !important;
         outline-offset: -5px !important;
-        box-shadow: none !important;
         page-break-after: always !important;
         break-after: page !important;
       }
-      #sg9mlpPrintHost .sg9mlp-sheet:last-child {
+
+      #sg9Mar5eLpRoot .sg9mlp-sheet:last-child {
         page-break-after: auto !important;
         break-after: auto !important;
       }
-      #sg9mlpPrintHost .sg9mlp-docHeader { text-align: center; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 7px; }
-      #sg9mlpPrintHost .sg9mlp-school { font-size: 16.5px; font-weight: 800; margin: 0; }
-      #sg9mlpPrintHost .sg9mlp-subTitle { font-size: 13.5px; font-weight: 800; margin: 2px 0 5px; }
-      #sg9mlpPrintHost .sg9mlp-metaGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; text-align: left; font-size: 11.5px; font-weight: 700; padding: 5px 7px; background: #f8fafc; border: 1px solid #334155; border-radius: 3px; }
-      #sg9mlpPrintHost .sg9mlp-objBox { border: 1px solid #000; padding: 5px 8px; margin: 6px 0; font-size: 11.8px; }
-      #sg9mlpPrintHost .sg9mlp-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 4px; }
-      #sg9mlpPrintHost .sg9mlp-table th, #sg9mlpPrintHost .sg9mlp-table td { border: 1px solid #000; padding: 4px 5px; vertical-align: top; word-wrap: break-word; font-size: 11.2px; }
-      #sg9mlpPrintHost .sg9mlp-table th { background: #e2e8f0; font-weight: 800; text-align: center; }
-      #sg9mlpPrintHost .sg9mlp-table tr { break-inside: avoid; page-break-inside: avoid; }
-      #sg9mlpPrintHost .sg9mlp-stageTag { display: inline-block; padding: 1px 5px; border: 1px solid #000; border-radius: 3px; background: #f1f5f9; font-weight: 800; font-size: 10.5px; }
-      #sg9mlpPrintHost .sg9mlp-dateBox { font-size: 10.5px; font-weight: 700; line-height: 1.95; }
-      #sg9mlpPrintHost .sg9mlp-reflSpace { height: 20px; border-bottom: 1px dotted #64748b; margin-top: 3px; }
-      #sg9mlpPrintHost .sg9mlp-signRow { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 18px; padding-top: 10px; border-top: 1.5px solid #000; font-size: 12px; font-weight: 800; }
-      #sg9mlpPrintHost .sg9mlp-signCol { text-align: center; min-width: 185px; }
-      #sg9mlpPrintHost .sg9mlp-signLine { height: 34px; border-bottom: 1.5px solid #000; margin-bottom: 4px; }
-      #sg9mlpPrintHost .sg9mlp-wsTitle { text-align: center; font-size: 14.5px; font-weight: 800; text-decoration: underline; margin: 5px 0 8px; }
-      #sg9mlpPrintHost .sg9mlp-wsQ { margin: 7px 0 4px; font-size: 12.8px; font-weight: 700; }
-      #sg9mlpPrintHost .sg9mlp-wsLine { height: 22px; border-bottom: 1px dotted #555; margin: 3px 0 8px 12px; }
-      #sg9mlpPrintHost .sg9mlp-watermark { position: absolute; right: 9px; bottom: 5px; font-size: 9px; color: rgba(0, 0, 0, .45); font-style: italic; font-weight: 800; letter-spacing: .4px; }
+
+      #sg9Mar5eLpRoot .sg9mlp-table tr,
+      #sg9Mar5eLpRoot .sg9mlp-signRow {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
     }
+  </style>
+</head>
+<body>
+
+<div id="sg9Mar5eLpRoot">
+  <div class="sg9mlp-shell">
+    <header class="sg9mlp-hero">
+      <div class="sg9mlp-brand">
+        <div class="sg9mlp-logo">📘</div>
+        <h2>SmartGuruji</h2>
+      </div>
+      <h3>इयत्ता 9 वी मराठी (प्रथम भाषा – माय-मराठी) – 5E पाठ टाचण जनरेटर</h3>
+      <div class="sg9mlp-tags">
+        <span class="sg9mlp-tag">📝 5E मॉडेल पाठ टाचण</span>
+        <span class="sg9mlp-tag">📚 सर्व 26 घटक (12 गद्य + 13 पद्य + व्याकरण)</span>
+        <span class="sg9mlp-tag">📄 A4 Landscape Bordered PDF</span>
+        <span class="sg9mlp-tag">✍️ तारीख व मुख्याध्यापक सहीसाठी जागा</span>
+      </div>
+    </header>
+
+    <section class="sg9mlp-work">
+      <div class="sg9mlp-grid">
+        <div class="sg9mlp-card">
+          <div class="sg9mlp-label"><span class="sg9mlp-step">1</span>शाळेचे नाव</div>
+          <input id="sg9mlpSchool" class="sg9mlp-control" type="text" placeholder="उदा. सरकारी मराठी माध्यमिक शाळा">
+        </div>
+        <div class="sg9mlp-card">
+          <div class="sg9mlp-label"><span class="sg9mlp-step">2</span>शिक्षकाचे नाव</div>
+          <input id="sg9mlpTeacher" class="sg9mlp-control" type="text" placeholder="उदा. श्री. सचिन कामते">
+        </div>
+        <div class="sg9mlp-card">
+          <div class="sg9mlp-label"><span class="sg9mlp-step">3</span>शैक्षणिक वर्ष व महिना</div>
+          <input id="sg9mlpYear" class="sg9mlp-control" type="text" value="2026-27" placeholder="उदा. 2026-27 / जुलै">
+        </div>
+        <div class="sg9mlp-card">
+          <div class="sg9mlp-label"><span class="sg9mlp-step">4</span>अवधी (तासिका)</div>
+          <select id="sg9mlpPeriods" class="sg9mlp-control">
+            <option value="4 तासिका (प्रत्येकी 40 मिनिटे)">4 तासिका (प्रत्येकी 40 मिनिटे)</option>
+            <option value="6 तासिका (प्रत्येकी 40 मिनिटे)" selected>6 तासिका (प्रत्येकी 40 मिनिटे)</option>
+            <option value="8 तासिका (प्रत्येकी 40 मिनिटे)">8 तासिका (प्रत्येकी 40 मिनिटे)</option>
+          </select>
+        </div>
+
+        <div class="sg9mlp-card sg9mlp-full">
+          <div class="sg9mlp-label"><span class="sg9mlp-step">5</span>PDF / प्रिंटचा प्रकार निवडा</div>
+          <div class="sg9mlp-modeTabs">
+            <button type="button" class="sg9mlp-tabBtn sg9mlp-active" data-mode="plan">📋 फक्त 5E पाठ टाचण (अधिकृत नमुना)</button>
+            <button type="button" class="sg9mlp-tabBtn" data-mode="plan_ws">📝 पाठ टाचण + स्वाध्याय कार्यपत्रिका (दोन्ही प्रिंट)</button>
+          </div>
+        </div>
+
+        <div class="sg9mlp-card sg9mlp-full">
+          <div class="sg9mlp-lesson-head">
+            <div class="sg9mlp-label" style="margin:0"><span class="sg9mlp-step">6</span>एक किंवा अनेक पाठ निवडा (इयत्ता 9 वी माय-मराठी – सर्व 26 घटक)</div>
+            <button type="button" id="sg9mlpSelectAll" class="sg9mlp-selectall">दिसणारे सर्व निवडा / काढा</button>
+          </div>
+          <div class="sg9mlp-catTabs" id="sg9mlpCatTabs">
+            <button type="button" class="sg9mlp-catBtn sg9mlp-catOn" data-cat="all">सर्व (26)</button>
+            <button type="button" class="sg9mlp-catBtn" data-cat="gadya">गद्य (12)</button>
+            <button type="button" class="sg9mlp-catBtn" data-cat="padya">पद्य / कविता (13)</button>
+            <button type="button" class="sg9mlp-catBtn" data-cat="gram">व्याकरण व लेखन (1)</button>
+          </div>
+          <div class="sg9mlp-lessons" id="sg9mlpLessons"></div>
+        </div>
+      </div>
+
+      <div class="sg9mlp-actions">
+        <button type="button" id="sg9mlpGenerate" class="sg9mlp-btn sg9mlp-generate">📄 पाठ टाचण तयार करा</button>
+        <button type="button" id="sg9mlpPreview" class="sg9mlp-btn sg9mlp-preview" disabled>👁️ Preview पाहा</button>
+        <button type="button" id="sg9mlpPrint" class="sg9mlp-btn sg9mlp-print" disabled>🖨️ Print / Save as PDF (Landscape)</button>
+      </div>
+      <div id="sg9mlpStatus" class="sg9mlp-status"></div>
+    </section>
+
+    <section id="sg9mlpPreviewArea" class="sg9mlp-previewArea">
+      <div class="sg9mlp-previewBar">
+        <button type="button" class="sg9mlp-miniTab sg9mlp-active" data-mode="plan">📋 फक्त 5E पाठ टाचण</button>
+        <button type="button" class="sg9mlp-miniTab" data-mode="plan_ws">📝 पाठ टाचण + स्वाध्याय कार्यपत्रिका</button>
+      </div>
+      <div id="sg9mlpPaperWrap"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function initSg9MarLp() {
+    var root = document.getElementById("sg9Mar5eLpRoot");
+    if (!root || root.getAttribute("data-ready") === "1") return;
+    root.setAttribute("data-ready", "1");
+
+    var LESSONS = [
+      /* गद्य (12 पाठ) */
+      {
+        id: "g01", no: "गद्य 1", cat: "gadya", dept: "प्राचीन गद्य (लीळाचरित्र)", title: "गुराख्याचे नेत्रपतन", author: "लेखक : म्हाइंभट (पृ. 1–4)", method: "प्राचीन गद्य वाचन व स्पष्टीकरण",
+        obj: "महानुभाव पंथाचे आद्य चरित्रग्रंथ 'लीळाचरित्र' मधील यादवकालीन मराठीची ओळख करून देणे; अपराध्याला शिक्षा व पश्चात्तापानंतर दया-प्रेम (मूल्य : दया, प्रेम) हे मूल्य समजावणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "'मराठीतील पहिले गद्य चरित्र कोणते?' असा प्रश्न विचारून श्री चक्रधरस्वामी व म्हाइंभट यांचा परिचय करून पूर्वज्ञान जागृत करणे.", tlm: "प्राचीन साहित्य कालरेषा, फलक", cce: "तोंडी प्रश्न", ref: "यादवकालीन मराठीबद्दल विद्यार्थ्यांमध्ये कुतूहल जागले." },
+        e2: { skill: "वाचन, श्रवण", m: "प्रकटवाचन", act: "'गुराख्याचे नेत्रपतन' या 36 व्या लीळेचे स्पष्ट उच्चारांसह प्रकटवाचन करून खिरारी, सीवारु, चारी, गोऱ्हुवे, पीड बांधणे, तांबूळ हे शब्द समजावणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "प्राचीन मराठी गद्याची लय विद्यार्थ्यांना समजली." },
+        e3: { skill: "आकलन, भाषाभ्यास", m: "विश्लेषण", act: "दुसऱ्याच्या शेतात गुरे चारण्याच्या अपराधाबद्दल शिक्षा आणि जखमी गुराख्याचा डोळा श्रीमुखीच्या तांबूळाने बरा करण्याची करुणा स्पष्ट करणे. प्राचीन वाक्यांचे प्रमाण मराठीत रूपांतर शिकवणे.", tlm: "प्राचीन-आधुनिक शब्दतक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "प्राचीन वाक्यांचा प्रमाण मराठी अर्थ अचूक समजला." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण ('तयांसी कळी समली मग गोसावी बीजे केले') व 5 वाक्यांचे प्रमाण मराठीत रूपांतर करवून घेणे; शुद्धलेखन सराव.", tlm: "वह्या, फलक", cce: "कृती तपासणी", ref: "प्राचीन ते प्रमाण रूपांतर अचूक झाले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "पाच-सहा व आठ-दहा ओळींत उत्तरे (या लीळेतून कोणता संदेश मिळतो? गुराख्याचा डोळा कसा बरा केला?) घेऊन लेखी चाचणी घेणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी चाचणी", ref: "दया, क्षमा व नैतिक जबाबदारीचे मूल्य रुजले." },
+        ws: ["महानुभाव पंथाचे संस्थापक कोण व 'लीळाचरित्र' कोणी लिहिले?", "गुराख्याने कोणता अपराध केला होता व श्री चक्रधरांनी त्याला धडा कसा शिकवला?", "श्री चक्रधरांनी गुराख्याचा जखमी डोळा कसा बरा केला?", "प्रमाण मराठीत लिहा : (1) दोही गावामधे वृक्षातळी आसन: (2) डोळा निकाळ जाला:", "या लीळेतून तुम्हाला कोणता संदेश मिळतो?"]
+      },
+      {
+        id: "g02", no: "गद्य 2", cat: "gadya", dept: "आज्ञापत्र (ऐतिहासिक गद्य)", title: "राजे लोकीं बहुत सगुण असावें", author: "लेखक : रामचंद्रपंत अमात्य (पृ. 5–9)", method: "ऐतिहासिक विश्लेषण व चर्चा",
+        obj: "छत्रपती शिवरायांच्या राजनितीवर आधारित 'आज्ञापत्र' ग्रंथातून आदर्श राजाचे सद्गुण, सेवकांची निवड व खजिन्याचे महत्त्व (मूल्य : कर्तव्यनिष्ठा) समजावणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "छत्रपती शिवाजी महाराजांचे चित्र दाखवून 'आदर्श राज्यकर्ता कसा असावा?' यावर चर्चा करून रामचंद्रपंत अमात्य ('हुकुमतपन्हा') यांचा परिचय देणे.", tlm: "शिवराय चित्र, फलक", cce: "तोंडी चर्चा", ref: "शिवकालीन राज्यकारभाराबद्दल अभिमान जागृत झाला." },
+        e2: { skill: "वाचन, श्रवण", m: "प्रकटवाचन", act: "शिवकालीन मराठी गद्यातील 'आज्ञापत्र' उताऱ्याचे योग्य विरामचिन्हांसह प्रकटवाचन करून विद्यार्थ्यांकडून मूकवाचन घेणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "शिवकालीन भारदस्त मराठीची ओळख झाली." },
+        e3: { skill: "आकलन, व्याकरण", m: "विश्लेषण", act: "ईश्वराधीनाता, अपकीर्तीचे भय, सेवकांची परीक्षा, विनोदाचे व्यसन का नसावे व 'खजिना म्हणजे राज्याचे जीवन' हा विचार स्पष्ट करणे.", tlm: "शब्दार्थ तक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "कर्तव्यनिष्ठ प्रशासनाची तत्त्वे समजली." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण ('खजिना म्हणजे राज्याचे जीवन'), वाक्प्रचार (योगक्षेमाचा निर्वाह करणे, उणी करणे) व समानार्थी-विरुद्धार्थी शब्द सोडवणे.", tlm: "वह्या, फलक", cce: "कृती तपासणी", ref: "संदर्भासह स्पष्टीकरण अचूक लिहिले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "आठ-दहा ओळींत उत्तरे (आदर्श राजा कसा असावा? राज्यकारभारात राजाने कोणत्या गोष्टी ध्यानात ठेवाव्यात?) यांवर लेखी चाचणी घेणे.", tlm: "चाचणी पत्रिका", cce: "लेखी मूल्यमापन", ref: "कर्तव्यनिष्ठा व सुशासनाची जाणीव निर्माण झाली." },
+        ws: ["'आज्ञापत्र' या ग्रंथाचे लेखक कोण व त्यांना कोणता किताब मिळाला होता?", "राजाने सेवकांची नेमणूक कशी करावी असे अमात्य सांगतात?", "'खजिना म्हणजे राज्याचे जीवन' या विधानाचे संदर्भासह स्पष्टीकरण करा.", "राजाला विनोदाचे व्यसन का नसावे?", "आदर्श राजा कसा असावा ते 5 ते 6 ओळींत लिहा."]
+      },
+      {
+        id: "g03", no: "गद्य 3", cat: "gadya", dept: "लघुनिबंध", title: "पोट", author: "लेखक : वि. स. खांडेकर (पृ. 10–14)", method: "विनोदी वाचन व वैचारिक चर्चा",
+        obj: "ज्ञानपीठ विजेते वि. स. खांडेकर यांच्या 'वायलहरी' मधील मार्मिक लघुनिबंधाद्वारे पोटाचे मानवी जीवनातील सर्वव्यापी महत्त्व (मूल्य : त्याग, ध्येयवाद) व विनोदशैली अनुभवणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "चर्चात्मक", act: "'आधी पोटोबा मग विठोबा' ही म्हण सांगून मानवी जीवनात अन्नाचे व पोटाचे महत्त्व किती आहे यावर चर्चा करणे.", tlm: "वि. स. खांडेकर परिचय, फलक", cce: "तोंडी प्रश्न", ref: "विद्यार्थ्यांनी म्हणीवरून रंजक उदाहरणे दिली." },
+        e2: { skill: "वाचन, श्रवण", m: "विनोदी प्रकटवाचन", act: "पोटोबा व विठोबाची तुलना, बालपणी शाळा बुडवण्यासाठी केलेला नवस आणि 'पोट नसते तर?' या कल्पनारम्य भागाचे विनोदी वाचन करणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "खांडेकरांच्या कोटिबाज व उपरोधक शैलीने वर्गात हशा पिकला." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "'पोट परमेश्वरापेक्षा श्रेष्ठ आहे' हे सिद्ध करण्यासाठी दिलेली उदाहरणे (संन्यासी, भिकारी, कच-शुक्राचार्य संदर्भ, वटपत्र) स्पष्ट करणे.", tlm: "शब्दार्थ तक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "लघुनिबंधातील उपरोध व सामाजिक भाष्य समजले." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण ('पण पोट मात्र कुणालाही सोडता येत नाही'), वाक्प्रचार व समानार्थी-विरुद्धार्थी शब्द सोडवून घेणे.", tlm: "वह्या, फलक", cce: "कृती तपासणी", ref: "वाक्प्रचारांचा अचूक वापर करता आला." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "'पोट नसते तर शाळा, रोगी, वकील, कुटुंब यांवर कोणता परिणाम झाला असता?' यावर आठ-दहा ओळींत लेखी चाचणी घेणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी चाचणी", ref: "ललित लघुनिबंधाचा आस्वाद घेण्याची दृष्टी विकसित झाली." },
+        ws: ["जगातील सारे प्राणी कोणाच्या भजनी लागले आहेत असे लेखक म्हणतात?", "पोट परमेश्वरापेक्षा श्रेष्ठ आहे हे पटवून देण्यासाठी लेखकाने कोणता स्वतःचा अनुभव सांगितला?", "पोट नसते तर कुटुंबावर व समाजावर कोणता परिणाम झाला असता?", "संदर्भासह स्पष्टीकरण करा : 'पोटा, थोर तुझे उपकार' म्हणून मी गाऊही लागलो.'", "वाक्यात उपयोग करा : (1) खळगी भरणे (2) आकांत करणे (3) हुकमतीत राहणे."]
+      },
+      {
+        id: "g04", no: "गद्य 4", cat: "gadya", dept: "नाट्यउतारा (कौंतेय)", title: "कर्णाचे शल्य", author: "लेखक : वि. वा. शिरवाडकर (कुसुमाग्रज, पृ. 15–23)", method: "नाट्यवाचन व भूमिकाभिनय",
+        obj: "कुसुमाग्रजांच्या 'कौंतेय' नाटकातील कुरुक्षेत्रावरील अंतिम प्रसंगातून कर्णाची स्वामिनिष्ठा, जंघिलाची स्वामीभक्ती व कुंतीचे अंतःशल्य (मूल्य : निष्ठा, प्रेम) अनुभवणे; संधी व समास शिकवणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "महाभारतातील दानशूर कर्ण, कुंती व अर्जुन यांच्या संदर्भावर चर्चा करून कुसुमाग्रजांच्या नाट्यलेखनाची ओळख करून देणे.", tlm: "कुरुक्षेत्र प्रसंग चित्र, फलक", cce: "तोंडी प्रश्न", ref: "विद्यार्थ्यांनी महाभारतातील कर्णाची माहिती सांगितली." },
+        e2: { skill: "वाचन, अभिनय", m: "नाट्यवाचन", act: "कर्ण, जंघिल, कुंती, भीम आणि अर्जुन यांच्या भूमिका विद्यार्थ्यांना देऊन प्रभावी नाट्यवाचन व अभिनय करवून घेणे.", tlm: "पाठ्यपुस्तक, संवादपट्ट्या", cce: "अभिनय निरीक्षण", ref: "भावपूर्ण संवादांमुळे संपूर्ण वर्ग प्रसंगात तल्लीन झाला." },
+        e3: { skill: "आकलन, व्याकरण", m: "विश्लेषण", act: "रथचक्र जमिनीत रुतणे, जंघिलाचे बलिदान, अधर्माने वध व 'आई, मी तुझा मुलगा-तुझा कर्ण' हा करुण शेवट स्पष्ट करणे. भाषाभ्यास: संधी (राजेश्वर, परमेश्वर), समास (रथचक्र, सूतपुत्र, नि:शस्त्र, सर्वश्रेष्ठ) व उपमा अलंकार.", tlm: "संधी-समास तक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "कर्णाचे स्वभावविशेष व संधी-समास स्पष्ट झाले." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "संदर्भासह स्पष्टीकरण ('तुझी जागा माझ्या हृदयाजवळ आहे, पायाशी नाही!'), वाक्प्रचार (तुटून पडणे, भ्रांत पडणे, कदर करणे, डांगोरा पिटणे) व जंघिलाची व्यक्तिरेखा रेखाटणे.", tlm: "वह्या, फलक", cce: "गटकार्य तपासणी", ref: "पात्रचित्रे व वाक्प्रचार उत्तम प्रकारे लिहिले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "कर्ण व कुंतीची स्वभाववैशिष्ट्ये आठ-दहा ओळींत लिहून व संधी-समास सोडवून लेखी मूल्यमापन करणे.", tlm: "चाचणी पत्रिका", cce: "लेखी मूल्यमापन", ref: "स्वामिनिष्ठा, धैर्य व मातृप्रेमाची जाणीव झाली." },
+        ws: ["जंघिलाने आपल्या शेवटच्या क्षणी कर्णाला कोणती विनंती केली?", "रथचक्र जमिनीत रुतल्यावर कर्णाने अर्जुनाला काय सुनावले?", "कर्णाच्या मृत्यूनंतर भीम व अर्जुन यांनी आपला संताप व दुःख कसे व्यक्त केले?", "संदर्भासह स्पष्टीकरण करा : 'तुझी जागा माझ्या हृदयाजवळ आहे, पायाशी नाही!'", "संधी विग्रह करा : राजेश्वर, परमेश्वर | समास ओळखा : रथचक्र, सूतपुत्र, नि:शस्त्र."]
+      },
+      {
+        id: "g05", no: "गद्य 5", cat: "gadya", dept: "वन्यजीवन कथा", title: "एनाक्षीमिया आणि वाघीण", author: "लेखक : मारुती चितमपल्ली (पृ. 24–28)", method: "कथाकथन व निसर्गचर्चा",
+        obj: "अरण्यऋषी मारुती चितमपल्ली यांच्या अनुभवातून मनुष्य आणि वन्यप्राणी यांच्यातील निस्वार्थ मैत्री व विश्वास (मूल्य : मनुष्य व प्राणी यांतील मैत्री) समजावणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "चर्चात्मक", act: "'जंगलातील वाघासारखा हिंस्र प्राणी माणसाचा मित्र होऊ शकतो का?' यावर चर्चा करून मारुती चितमपल्ली व नवेगाव अभयारण्याची ओळख देणे.", tlm: "अभयारण्य व वाघाचे चित्र", cce: "तोंडी चर्चा", ref: "वन्यजीवांबद्दल विद्यार्थ्यांत मोठी उत्सुकता निर्माण झाली." },
+        e2: { skill: "वाचन, श्रवण", m: "कथाकथन", act: "चंद्रपूर-मूल रस्त्यावरील फकीर एनाक्षीमिया, जखमी वाघिणीवर औषधोपचार, जाणू गोंडचा प्रसंग आणि मिया-वाघिणीचे एकत्रित निधन यांचे प्रभावी वाचन करणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "मियाने जाणूचा जीव वाचवताना स्वतःचे प्राण दिल्याचा प्रसंग हृदयस्पर्शी ठरला." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "धुनी, दशक्रोशी, अवकाळी पाऊस, भस्मसात होणे, कफनी हे शब्द स्पष्ट करून वन्यप्राण्यांवरील प्रेमाची शक्ती समजावून सांगणे.", tlm: "शब्दार्थ तक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "मनुष्य-प्राणी सहचर्याचा जिवंत पुरावा मुलांना पटला." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, वाक्प्रचार (मोर्चा वळविणे, सामोरे जाणे, गर्भगळित होणे, कोंडा आरवणे) व विरुद्धार्थी शब्द सोडवणे.", tlm: "वह्या, फलक", cce: "कृती तपासणी", ref: "वाक्प्रचार व विरुद्धार्थी शब्दांचा चांगला सराव झाला." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "पाच-सहा व आठ-दहा ओळींत उत्तरे (जाणूला वाचविण्यासाठी मियाने काय केले? मिया व वाघिणीचे संबंध कसे होते?) यांवर चाचणी घेणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी चाचणी", ref: "वन्यजीव संरक्षण व प्राणिमात्रांवरील प्रेमाचे मूल्य रुजले." },
+        ws: ["फकीर एनाक्षीमिया कोठे राहत असे व गावातील लोकांना कशी मदत करी?", "मियाला जंगली प्राणी वश आहेत ही बातमी दशक्रोशीत कशी पसरली?", "जाणू गोंडचा जीव वाचविण्यासाठी मियाने कोणती युक्ती केली व त्याचा शेवट कसा झाला?", "संदर्भासह स्पष्टीकरण करा : 'काय केलस मिया, माझ्यासारख्या साध्या माणसाचा जीव वाचविण्याकरता स्वतःचे प्राण दिलेस.'", "वाक्यात उपयोग करा : (1) गर्भगळित होणे (2) सामोरे जाणे."]
+      },
+      {
+        id: "g06", no: "गद्य 6", cat: "gadya", dept: "ललित लेख", title: "ओळख", author: "लेखिका : शांता शेळके (पृ. 29–34)", method: "संवेदनशील वाचन व मानसशास्त्रीय चर्चा",
+        obj: "शांता शेळके यांच्या 'अनोळख' संग्रहातील लेखातून परदेशातील पाच-सहा वर्षांच्या बालिकेची निरागसता, भावनिक विश्व आणि जीवनातील संकटाची पहिली ओळख (मूल्य : बालमनाची निरागसता) समजावणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "चर्चात्मक", act: "'घरी पाहुणे आल्यावर लहान मुले कसे वागतात? त्यांची आवडती खेळणी हरवली किंवा तुटली तर त्यांना कसे वाटते?' यावर चर्चा करणे.", tlm: "शांता शेळके परिचय, फलक", cce: "अनुभव कथन", ref: "मुलांनी लहान भावंडांचे निरागस अनुभव सांगितले." },
+        e2: { skill: "वाचन, श्रवण", m: "प्रकटवाचन", act: "परदेशातील वीकेंडची मैफल, यजमानांची चुणचुणीत छोटी मुलगी, प्लास्टिकचा स्विमिंग पूल व वादळी पावसाचा प्रसंग भावपूर्ण वाचून दाखवणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "छोटीच्या निरागस भावना व वादळातील आक्रोश मुलांना जाणवला." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "मोठ्यांच्या गप्पांत दुर्लक्षित झालेल्या बालिकेची अस्वस्थता आणि स्विमिंग पूल उडून गेल्यावर 'दुःखाशी तिची तोंडओळख झाली' या वाक्याचा खोल आशय स्पष्ट करणे.", tlm: "फलक, शब्दपट्ट्या", cce: "चर्चा व प्रश्नोत्तर", ref: "'ओळख' या शीर्षकाचा सूक्ष्म मानसशास्त्रीय अर्थ समजला." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण ('माझा स्विमिंग पूल!'), वाक्प्रचार (लगट करणे, छातीशी घट्ट धरणे, मुळापासून हादरून जाणे, कटवले जाणे) व समानार्थी शब्द सोडवणे.", tlm: "वह्या, फलक", cce: "कृती तपासणी", ref: "वाक्प्रचार व समानार्थी शब्द अचूक सोडवले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "पाच-सहा व आठ-दहा ओळींत उत्तरे (छोटी पुढे संकटांना अधिक धीराने तोंड देईल असे लेखिकेला का वाटते?) यांवर चाचणी घेणे.", tlm: "चाचणी पत्रिका", cce: "लेखी मूल्यमापन", ref: "बालमनाची संवेदनशीलता व संकटाशी सामना करण्याची समज आली." },
+        ws: ["यजमानांच्या घराची रचना व वीकेंडच्या मैफलीचे वातावरण कसे होते?", "छोटी काही वेळ बाजूच्या खुर्चीवर जाऊन रुसून का बसे?", "वादळात प्लास्टिकचा स्विमिंग पूल उडून गेल्यावर छोटीची अवस्था कशी झाली?", "छोटी पुढे संकटांना अधिक धीराने तोंड देईल असे लेखिकेला का वाटते?", "वाक्यात उपयोग करा : (1) लगट करणे (2) मुळापासून हादरून जाणे."]
+      },
+      {
+        id: "g07", no: "गद्य 7", cat: "gadya", dept: "चरित्र", title: "संत पुरंदरदास", author: "लेखक : डॉ. प्र. न. जोशी (पृ. 35–42)", method: "चरित्रकथन व कीर्तन परिचय",
+        obj: "'कर्नाटक संगीताचे पितामह' व 'कर्नाटकचा तुकाराम' संत पुरंदरदास (श्रीनिवास नायक) यांचे जीवनपरिवर्तन, त्याग, भक्ती व सामाजिक समतेचे विचार (मूल्य : भक्ती, त्याग) समजावणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "संत पुरंदरदासांचे चित्र दाखवून कर्नाटक संगीत, पंढरपूरचा विठ्ठल व व्यासराय स्वामी यांच्याबद्दल पूर्वज्ञान जागृत करणे.", tlm: "संत पुरंदरदास चित्र, तानपुरा चित्र", cce: "तोंडी प्रश्न", ref: "विद्यार्थ्यांनी पुरंदरदासांची पदे व कीर्तने ऐकल्याचे सांगितले." },
+        e2: { skill: "वाचन, श्रवण", m: "कथाकथन", act: "पुरंदरगड येथील जन्म (1482), नवकोटीनारायण श्रीनिवास नायक, पत्नी सरस्वतीबाईंचा नथीचा चमत्कार आणि वैराग्य घेऊन पुरंदरदास होण्याचा प्रवास वाचणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "सोन्याच्या नथीच्या चमत्काराने विद्यार्थी थक्क झाले." },
+        e3: { skill: "आकलन, व्याकरण", m: "विश्लेषण", act: "सोवळ्या-ओवळ्यावरील पुरंदरदासांचे क्रांतिकारक विचार, हंपीतील पुरंदर मंडप व कर्नाटक संगीत योगदान स्पष्ट करणे. भाषाभ्यास: संधी (मंत्रोपदेश, उत्तमोत्तम) व समास (कन्यादान, पतिपत्नी).", tlm: "संधी-समास तक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "पुरंदरदासांची सामाजिक समता व व्याकरण समजले." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण ('प्रभू, किती दयावंत तू!'), वाक्प्रचार (दुवा देणे, पारा चढणे, बाका प्रसंग) व समानार्थी शब्द सोडवणे.", tlm: "वह्या, फलक", cce: "कृती तपासणी", ref: "संधी-समास व वाक्प्रचार अचूक सोडवले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "आठ-दहा ओळींत उत्तरे (पुरंदरदासांच्या भक्तिमार्गातील कार्याबद्दल माहिती लिहा; सोवळ्या-ओवळ्यावरील विचार स्पष्ट करा) यांवर चाचणी घेणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी चाचणी", ref: "निःस्वार्थ भक्ती, दानशूरता व समतेचे मूल्य रुजले." },
+        ws: ["संत पुरंदरदासांचे मूळ नाव काय होते व त्यांना 'कर्नाटकचा तुकाराम' का म्हणतात?", "गरीब ब्राह्मणाच्या निमित्ताने श्रीनिवास नायकाचे जीवन कसे पालटले?", "सरस्वतीबाईंच्या कोणत्या गुणामुळे श्रीनिवासाचा धनलोभ नष्ट झाला?", "सोवळ्या-ओवळ्याबद्दल संत पुरंदरदासांचे विचार स्पष्ट करा.", "संधी सोडवा : मंत्रोपदेश, उत्तमोत्तम | समास ओळखा : कन्यादान, पतिपत्नी."]
+      },
+      {
+        id: "g08", no: "गद्य 8", cat: "gadya", dept: "व्यक्तिचित्र", title: "बाबाखान दरवेशी", author: "लेखक : व्यंकटेश माडगूळकर (पृ. 43–51)", method: "व्यक्तिचित्र वाचन व ग्रामीण बोली अभ्यास",
+        obj: "व्यंकटेश माडगूळकरांच्या 'माणदेशी माणसं' मधील 'बाबाखान दरवेशी' या जिवंत व्यक्तिचित्राचा आस्वाद घेणे; ग्रामीण बोली, उदरनिर्वाहाची धडपड व भूतदयेचे वास्तव (मूल्य : भूतदया) समजून घेणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "चर्चात्मक", act: "'दरवेशी, गारुडी, नंदीबैलवाले हे लोक गावात कोणकोणते खेळ दाखवतात?' यावर चर्चा करून व्यंकटेश माडगूळकरांचा परिचय देणे.", tlm: "दरवेशी व अस्वलाचे चित्र", cce: "अनुभव कथन", ref: "विद्यार्थ्यांनी गावातील लोककलावंतांचे अनुभव सांगितले." },
+        e2: { skill: "वाचन, श्रवण", m: "प्रकटवाचन", act: "बाबाखान दरवेशीचा पोशाख, अदबशीर बोलणे, 'भेदिक' गाण्याची कसब, बायकोशी भांडण आणि अस्वलाने पोरग्याला पकडल्याचा थरारक प्रसंग वाचून दाखवणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "माणदेशी ग्रामीण बोलीची जिवंत शैली मुलांना खूप आवडली." },
+        e3: { skill: "आकलन, व्याकरण", m: "विश्लेषण", act: "बाबाखानने स्वतःच्या पोराला इजा करूनही अस्वलाला का मारले नाही ('शिकलं-सवरलेलं जनावर मिळणं कठीण, आणि ते हाय म्हणून जगतोय') यातील गरिबीचे कटू वास्तव स्पष्ट करणे. समास: काळोखीरात्र, मायबाप, पोरंबाळं, दगडाचे काळीज.", tlm: "समास व ग्रामीण शब्दतक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "व्यक्तिचित्रणाची ताकद व समास स्पष्ट झाले." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, वाक्प्रचार (इरेला पडणे, ओशाळणे, गहिंवर मांडणे, खर्ची पडणे, धोंडा घालणे) व समानार्थी शब्द सोडवणे.", tlm: "वह्या, फलक", cce: "कृती तपासणी", ref: "वाक्प्रचार व समास विग्रह अचूक केले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "आठ-दहा ओळींत उत्तरे (बाबाखान दरवेशीच्या स्वभावाचे वर्णन करा; बाबाखानने अस्वलाचा सांभाळ कशा प्रकारे केला?) यांवर चाचणी घेणे.", tlm: "चाचणी पत्रिका", cce: "लेखी मूल्यमापन", ref: "ग्रामीण जीवनाची संवेदनशील जाणीव व भूतदया रुजली." },
+        ws: ["बाबाखान दरवेशीच्या अंगी कोणकोणती कसबं (कौशल्ये) होती?", "अस्वलाला पाहून पोरगं अस्वलाच्या पंजात कसे सापडले?", "अस्वलाने स्वतःच्या पोराला जखमी केले तरी बाबाखानने अस्वलाला का मारले नाही?", "संदर्भासह स्पष्टीकरण करा : 'शिकलं-सवरलेलं जनावर मिळणं कठीण. आणि ते हाय म्हणून जगतोय!'", "विग्रह करून समास ओळखा : मायबाप, काळोखीरात्र, दगडाचे काळीज."]
+      },
+      {
+        id: "g09", no: "गद्य 9", cat: "gadya", dept: "वैचारिक लेख", title: "वाचू आनंदे", author: "लेखिका : डॉ. स्नेहलता देशमुख (पृ. 52–57)", method: "वैचारिक चर्चा व वाचन प्रेरणा",
+        obj: "'वाचाल तर वाचाल' हा मंत्र, बालपणीच्या वाचनसंस्कारांचे महत्त्व आणि विज्ञानयुगातही पुस्तक वाचनाने होणारे व्यक्तिमत्त्व विकसन (मूल्य : वाचन महत्त्व) पटवून देणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "'अन्न शरीराचे पोषण करते, तर मनाचे पोषण कोण करते?' असा प्रश्न विचारून डॉ. बाबासाहेब आंबेडकर व डॉ. स्नेहलता देशमुख यांचा परिचय देणे.", tlm: "विविध पुस्तके, सुविचार पट्ट्या", cce: "तोंडी प्रश्न", ref: "विद्यार्थ्यांनी स्वतः वाचलेल्या पुस्तकांची नावे सांगितली." },
+        e2: { skill: "वाचन, श्रवण", m: "प्रकटवाचन", act: "लेखिकेच्या आजोबांकडील ग्रंथसंग्रह, विष्णूशास्त्री चिपळूणकर (वाचन 64 कलांपैकी एक), कवी ब्राऊनिंग, वाचनाची 'साथ' व चार मुलांचा प्रसंग वाचणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "'मला माणसं समजून घ्यायची आहेत' या चौथ्या मुलाच्या उत्तराने मुले भारावली." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "पॅपिरस ग्रंथ ते संगणक-सीडीपर्यंतचा प्रवास, इलेक्ट्रॉनिक माध्यमांच्या मर्यादा व वाचन-मनन-चिंतन यांचा समतोल स्पष्ट करणे.", tlm: "फलक, शब्दपट्ट्या", cce: "चर्चा व प्रश्नोत्तर", ref: "वाचनामुळे प्रगल्भता व माणूसपण कसे येते हे समजले." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण ('ज्ञान विज्ञानं सहितं'), वाक्प्रचार (आकाशाला गवसणी घालणे, झुगारून देणे, पगडा असणे) व 'वाचाल तर वाचाल' 10 ओळी लेखन.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "वाचनसंस्कारावर प्रभावी मुद्दे मांडले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "आठ-दहा ओळींत उत्तरे (उद्योजकाने आपल्या चार मुलांना काय विचारले? लेखिकेने वाचनाचे महत्त्व कसे स्पष्ट केले?) यांवर चाचणी घेणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी चाचणी", ref: "नियमित ग्रंथवाचनाची सवय व प्रेरणा निर्माण झाली." },
+        ws: ["'वाचाल तर वाचाल' असे कोणी म्हटले आहे आणि मनाचे पोषण कशामुळे होते?", "विष्णूशास्त्री चिपळूणकर व कवी ब्राऊनिंग यांनी वाचन व लेखनाबद्दल कोणते विचार मांडले?", "उद्योजकाच्या चौथ्या मुलाने आपल्याला कोणते शिक्षण हवे असे सांगितले व का?", "संदर्भासह स्पष्टीकरण करा : 'कविता करतो तेव्हा ती माझी असते पण एकदा का ती कागदावर उतरली की ती लोकांची होते.'", "वाक्यात उपयोग करा : (1) आकाशाला गवसणी घालणे (2) पगडा असणे."]
+      },
+      {
+        id: "g10", no: "गद्य 10", cat: "gadya", dept: "विज्ञान कथा", title: "उडती तबकडी आणि अफलातून टोळी", author: "लेखक : डॉ. जयंत नारळीकर (पृ. 58–66)", method: "रहस्यमय कथाकथन व वैज्ञानिक विश्लेषण",
+        obj: "आंतरराष्ट्रीय खगोलशास्त्रज्ञ डॉ. जयंत नारळीकर यांच्या विज्ञान कथेतून चौकसबुद्धी, तार्किक निरीक्षण आणि अंधश्रद्धेऐवजी वैज्ञानिक दृष्टिकोन (मूल्य : चौकसबुद्धी, वैज्ञानिक दृष्टिकोन) विकसित करणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "'उडती तबकडी (UFO) म्हणजे काय? परग्रहवासी असतात का?' असे प्रश्न विचारून डॉ. जयंत नारळीकर व 'आयुका' संस्थेची ओळख करून देणे.", tlm: "उडती तबकडी चित्र, नारळीकर परिचय", cce: "तोंडी चर्चा", ref: "विज्ञानकथेबद्दल विद्यार्थ्यांमध्ये कमालीची उत्सुकता निर्माण झाली." },
+        e2: { skill: "वाचन, श्रवण", m: "कथाकथन", act: "गारगोटीची गढी, दामू गाडीवान व सुभानराव हवालदाराची जबानी, पिंट्या-सुंदर-लली-बाजीराव-चंपी यांची अफलातून टोळी व मन्यामामाचा तपास वाचणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "रहस्य उलगडण्याच्या प्रसंगामुळे विद्यार्थी खिळून राहिले." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "यानाचे टोकदार पाय, गवत न जळणे, वेळेतील विसंगती या पुराव्यांवरून पिंट्याने रामसिंघानींचा बनाव (जमिनीचे भाव वाढवण्याचा कट) कसा उघडकीस आणला हे स्पष्ट करणे.", tlm: "पुराव्यांचा तक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "वैज्ञानिक तर्क व निरीक्षणाचे सामर्थ्य विद्यार्थ्यांना पटले." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, वाक्प्रचार (डोके खाजविणे, छडा लावणे, पाळत ठेवणे, डाव रचणे, खो घालणे) व इंग्रजी शब्दांना मराठी पर्याय शोधणे.", tlm: "वह्या, फलक", cce: "कृती तपासणी", ref: "वाक्प्रचार व शुद्धलेखनाचा चांगला सराव झाला." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "आठ-दहा ओळींत उत्तरे (पिंट्या व त्याच्या सहकाऱ्यांनी यानासंबंधी कोणकोणते निष्कर्ष काढले?) यांवर लेखी चाचणी घेणे.", tlm: "चाचणी पत्रिका", cce: "लेखी चाचणी", ref: "चिकित्सक विचार, धाडस व वैज्ञानिक दृष्टिकोन वाढला." },
+        ws: ["गारगोटीजवळील गढीत उडती तबकडी उतरल्याची अफवा कोणी व कोणत्या स्वार्थासाठी पसरवली?", "पिंट्या व त्याच्या अफलातून टोळीने यानाच्या फोटोंवरून कोणते वैज्ञानिक निष्कर्ष काढले?", "बाजीरावाने पांढऱ्या ॲम्बॅसिडर गाडीचा माग काढण्यासाठी कोणती युक्ती वापरली?", "वाक्यात उपयोग करा : (1) छडा लावणे (2) पाळत ठेवणे (3) खो घालणे.", "विरुद्धार्थी शब्द लिहा : (1) शांत (2) अंधार (3) अपरिचित (4) रात्र."]
+      },
+      {
+        id: "g11", no: "गद्य 11", cat: "gadya", dept: "प्रवास वर्णन", title: "सा रम्या नगरी मॉस्को...", author: "लेखिका : अश्विनी धोंगडे (पृ. 67–72)", method: "प्रवासवर्णन व सांस्कृतिक तुलना",
+        obj: "रशियाची राजधानी मॉस्को शहराचे निसर्गसौंदर्य, भुयारी मेट्रो व्यवस्था, कडक स्वच्छता, शिस्त व कला-साहित्य-विज्ञानप्रेम (मूल्य : स्वच्छता, शिस्त व सौंदर्य) समजावून घेणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "नकाशावाचन", act: "जगाच्या नकाशावर रशिया व मॉस्को दाखवून 'विदेशी शहरांतील स्वच्छता व शिस्तीबद्दल तुम्ही काय ऐकले आहे?' यावर चर्चा करणे.", tlm: "जगाचा नकाशा, मॉस्को मेट्रो चित्रे", cce: "तोंडी प्रश्न", ref: "रशिया, युरी गागारिन व मॉस्कोबद्दल मुलांनी माहिती सांगितली." },
+        e2: { skill: "वाचन, श्रवण", m: "प्रकटवाचन", act: "वसंत ऋतूतील मॉस्कोची हिरवळ, 'दुटप्पी' शहर (वरचे व भुयारी मेट्रो मॉस्को), रस्त्यांची स्वच्छता, कंडक्टर नसलेल्या बसेस आणि कला-विज्ञानाची स्मारके वाचून दाखवणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "मॉस्को मेट्रोची भव्यता व नागरिकांची शिस्त ऐकून मुले थक्क झाली." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "पुष्कीन, टॉलस्टॉय, गॉर्की, युरी गागारिन, व्हॅलेंटिना तेरेश्कोवा, स्पुटनिक व संग्रहालयांची माहिती स्पष्ट करून आपल्या देशातही स्वच्छता व शिस्त पाळण्याचे महत्त्व पटवून देणे.", tlm: "फलक, शब्दपट्ट्या", cce: "चर्चा व प्रश्नोत्तर", ref: "जबाबदार नागरिकत्वाची व स्वच्छतेची जाणीव झाली." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, टिपा (स्पुटनिक, युरी गागारिन, मेट्रो) व 'स्वच्छ भारत – सुंदर भारत' यावर 8 ओळी लेखन घेणे.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "प्रवासवर्णनाची वैशिष्ट्ये विद्यार्थ्यांना समजली." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "मॉस्को शहरातील मेट्रो व्यवस्था, स्वच्छतेची शिस्त व कलाप्रेम यांवर सविस्तर लेखी चाचणी घेणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी मूल्यमापन", ref: "स्वच्छता, वक्तशीरपणा व कलासक्ती ही मूल्ये रुजली." },
+        ws: ["लेखिकेने मॉस्को शहराला 'दुटप्पी' शहर असे का म्हटले आहे?", "मॉस्कोमधील भुयारी मेट्रो स्थानकांची कोणती वैशिष्ट्ये पाठात वर्णिली आहेत?", "मॉस्कोमधील नागरिकांची स्वच्छता व शिस्त कोणत्या प्रसंगातून दिसून येते?", "मॉस्कोमध्ये कोणकोणत्या साहित्यिक व अंतराळवीरांची स्मारके व संग्रहालये आहेत?"]
+      },
+      {
+        id: "g12", no: "गद्य 12", cat: "gadya", dept: "दलित कथा", title: "यंत्र", author: "लेखक : योगीराज वाघमारे (पृ. 73–79)", method: "संवेदनशील कथाकथन व सामाजिक चर्चा",
+        obj: "यांत्रिकीकरणामुळे ग्रामीण कष्टकरी व पारंपरिक श्रमजीवी वर्गावर होणारे सामाजिक-आर्थिक परिणाम आणि मानवी संवेदना (मूल्य : श्रमप्रतिष्ठा, समता) समजावून घेणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "'पूर्वी शेती व गावातील कामे हाताने कशी केली जात होती व आज यंत्रांमुळे कोणते बदल झाले आहेत?' यावर चर्चा करणे.", tlm: "ग्रामीण शेती व यंत्र चित्रे", cce: "तोंडी चर्चा", ref: "विद्यार्थ्यांनी यंत्रांचे फायदे व मजुरांच्या अडचणी सांगितल्या." },
+        e2: { skill: "वाचन, श्रवण", m: "प्रकटवाचन", act: "योगीराज वाघमारे यांचा परिचय देऊन 'यंत्र' या दलित कथेचे संवेदनशील व अर्थवाही प्रकटवाचन घेणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "कष्टकरी माणसाची व्यथा विद्यार्थ्यांच्या मनाला भिडली." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "'यंत्र' या शीर्षकाची प्रतीकात्मकता, कष्टकरी वर्गाचा संघर्ष, ग्रामीण बोलीतील शब्द व सामाजिक वास्तव यांचे विश्लेषण करणे.", tlm: "फलक, शब्दपट्ट्या", cce: "चर्चा व प्रश्नोत्तर", ref: "दलित कथेतील सामाजिक वास्तव व संवेदना समजल्या." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, वाक्प्रचार व 'कष्टकरी माणसाचे महत्त्व' यावर गटचर्चा व लेखन घेणे.", tlm: "वह्या, फलक", cce: "गटकार्य निरीक्षण", ref: "सामाजिक समता व कष्टाबद्दल आदर व्यक्त झाला." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "पाठावरील दोन-तीन व पाच-सहा वाक्यांत उत्तरे घेऊन लेखी चाचणीद्वारे मूल्यमापन करणे.", tlm: "चाचणी पत्रिका", cce: "लेखी चाचणी", ref: "मानवतावाद व श्रमप्रतिष्ठेचे मूल्य रुजले." },
+        ws: ["'यंत्र' या कथेचे लेखक कोण आहेत व ही कथा कोणत्या साहित्यप्रकारातील आहे?", "यंत्राच्या आगमनामुळे कष्टकरी मजुरांच्या जीवनावर कोणता परिणाम झाला?", "कथेतील मुख्य पात्राच्या मनःस्थितीचे वर्णन 4 ते 5 वाक्यांत करा.", "या कथेतून कोणता सामाजिक संदेश मिळतो?"]
+      },
+
+      /* पद्य / कविता (13 कविता) */
+      {
+        id: "p01", no: "पद्य 1", cat: "padya", dept: "प्राचीन पद्य (अभंग)", title: "अभंग त्रिदल", author: "संत गोरा कुंभार, संत मुक्ताबाई, संत नामदेव (पृ. 80–85)", method: "अभंग गायन व तात्त्विक विश्लेषण",
+        obj: "वारकरी संप्रदायातील तिन्ही संतांच्या अभंगांतून भक्ती, समता, अहंकारत्याग, विनम्रता आणि भगवंतावरील अढळ श्रद्धा ही मूल्ये रुजवणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "संत गोरा कुंभार, संत मुक्ताबाई व संत नामदेव यांची चित्रे दाखवून वारकरी अभंग परंपरेवर चर्चा करणे.", tlm: "संतांची चित्रे, टाळ", cce: "तोंडी प्रश्न", ref: "विद्यार्थ्यांनी विविध संतांचे अभंग व माहिती सांगितली." },
+        e2: { skill: "श्रवण, गायन", m: "अभंग गायन", act: "तिन्ही अभंगांचे पारंपरिक वारकरी चालीवर आदर्श गायन करून विद्यार्थ्यांकडून समूहगायन करवून घेणे.", tlm: "पाठ्यपुस्तक, ध्वनिफीत", cce: "गायन निरीक्षण", ref: "भक्तिमय व लयबद्ध गायनाने वर्ग प्रसन्न झाला." },
+        e3: { skill: "आकलन", m: "स्पष्टीकरण", act: "तीनही संतांचा अल्पपरिचय देऊन प्रत्येक अभंगातील दृष्टान्त, कठीण प्राचीन मराठी शब्द व तात्त्विक भावार्थ स्पष्ट करणे.", tlm: "शब्दार्थ तक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "तिन्ही अभंगांचे स्वतंत्र आशय विद्यार्थ्यांना समजले." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, समानार्थी शब्द व अभंगांतील दृष्टान्त तक्त्यात मांडून घेणे.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "संतांचे दृष्टान्त अचूक ओळखता आले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "प्रत्येक अभंगाचा भावार्थ व संतांचा संदेश यांवर लेखी चाचणी घेऊन मूल्यमापन करणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी मूल्यमापन", ref: "विनम्रता, समता व संतविचारांचा आदर निर्माण झाला." },
+        ws: ["'अभंग त्रिदल' मधील तीन संत कोणते?", "संत गोरा कुंभार व संत मुक्ताबाई यांनी कोणता आध्यात्मिक संदेश दिला आहे?", "संत नामदेवांच्या अभंगातील भक्तीचे स्वरूप स्पष्ट करा.", "कोणत्याही एका अभंगाचा भावार्थ 5 ते 6 ओळींत लिहा."]
+      },
+      {
+        id: "p02", no: "पद्य 2", cat: "padya", dept: "भारूड (पाठांतर*)", title: "सत्वर पाव गे मला", author: "संत एकनाथ (पृ. 86–88)", method: "भारूड गायन व अभिनय",
+        obj: "संत एकनाथांच्या 'भारूड' या लोकशिक्षणपर रूपककाव्याचा आस्वाद घेणे; 'बया दार उघड' मधून अज्ञानाचा अंधार दूर करून ज्ञानाचे द्वार उघडण्याचा संदेश समजणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "चर्चात्मक", act: "'भारूड म्हणजे काय? संत एकनाथांनी लोकप्रबोधनासाठी भारुडे का रचली?' यावर चर्चा करून पूर्वज्ञान जागृत करणे.", tlm: "संत एकनाथ चित्र, टाळ/खंजिरी", cce: "तोंडी प्रश्न", ref: "भारूड या नाट्यमय काव्यप्रकाराची ओळख झाली." },
+        e2: { skill: "श्रवण, गायन", m: "भारूड गायन", act: "'सत्वर पाव गे मला, भवानी आई रोडगा वाहीन तुला' हे भारूड ठेक्यात व अभिनयासह गाऊन विद्यार्थ्यांकडून पाठांतर व समूहगायन घेणे.", tlm: "पाठ्यपुस्तक", cce: "गायन निरीक्षण", ref: "ठेक्यातील भारूड गायनामुळे विद्यार्थी उत्साहित झाले." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "सासू (आशा/माया), सासरा (क्रोध), नणंद (लोभ), जावा व रोडगा या रूपकांचा आध्यात्मिक अर्थ स्पष्ट करून लोकशिक्षणाचे मर्म समजावणे.", tlm: "रूपक अर्थ तक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "वरवरच्या विनोदी कथेमागील खोल आध्यात्मिक अर्थ कळला." },
+        e4: { skill: "लेखन, अभिनय", m: "गटकार्य", act: "रूपकांच्या जोड्या जुळवणे, संदर्भासह स्पष्टीकरण व भारुडाचे समूह सादरीकरण करून घेणे.", tlm: "वह्या, फलक", cce: "सादरीकरण निरीक्षण", ref: "अभिनय व रूपक आकलन उत्तम झाले." },
+        e5: { skill: "गायन, लेखन", m: "पाठांतर व लेखी", act: "भारुडाचे पाठांतर ऐकणे व आध्यात्मिक अर्थावर लेखी चाचणी घेणे.", tlm: "चाचणी पत्रिका", cce: "तोंडी व लेखी चाचणी", ref: "षड्रिपूंचा त्याग व ज्ञानाच्या उपासनेचे महत्त्व समजले." },
+        ws: ["भारूड हा साहित्यप्रकार कोणी लोकप्रिय केला?", "'सत्वर पाव गे मला' या भारुडातील सासू, सासरा, नणंद ही कोणत्या दुर्गुणांची रूपके आहेत?", "संत एकनाथांनी भवानी मातेला कोणता नवस (रोडगा) सांगितला आहे?", "भारुडाच्या कोणत्याही 4 ओळी पाठांतरावरून लिहा."]
+      },
+      {
+        id: "p03", no: "पद्य 3", cat: "padya", dept: "पंडिती काव्य", title: "सुश्लोक वामनाचा", author: "कवी : वामन पंडित (पृ. 89–95)", method: "वृत्तबद्ध पठण व अन्वय विश्लेषण",
+        obj: "पंडिती काव्यातील वामन पंडितांची यमकप्रधान, सुश्लोक काव्यशैली अनुभवणे; संस्कृतप्रचुर शब्दांचा अर्थ व अन्वय लावून काव्यग्रहण करणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "'सुश्लोक वामनाचा, अभंगवाणी प्रसिद्ध तुकयाची' या उक्तीचा अर्थ सांगून पंडिती काव्याची वैशिष्ट्ये समजावणे.", tlm: "पंडिती काव्य तक्ता, फलक", cce: "तोंडी प्रश्न", ref: "पंडिती काव्याच्या वैशिष्ट्यांची पूर्वओळख झाली." },
+        e2: { skill: "श्रवण, पठण", m: "श्लोक पठण", act: "वामन पंडितांच्या श्लोकांचे शुद्ध, स्पष्ट व वृत्तबद्ध पठण करून विद्यार्थ्यांकडून म्हणवून घेणे.", tlm: "पाठ्यपुस्तक", cce: "पठण निरीक्षण", ref: "जोडाक्षरे व संस्कृतप्रचुर शब्दांचे उच्चार सुधारले." },
+        e3: { skill: "आकलन, व्याकरण", m: "अन्वय व विश्लेषण", act: "श्लोकांचा अन्वय (सरळ शब्दक्रम) लावून अर्थ स्पष्ट करणे; श्लोकातील यमक, अनुप्रास व संधी विग्रह फलकावर समजावणे.", tlm: "अन्वय व शब्दार्थ तक्ता", cce: "चर्चा व प्रश्नोत्तर", ref: "अन्वयाच्या मदतीने कठीण श्लोकांचा अर्थ सहज समजला." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, संधी विग्रह व यमक अलंकाराची उदाहरणे वहीत लिहून घेणे.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "काव्यविश्लेषण व शुद्धलेखन सुधारले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "श्लोकांचा भावार्थ व आकलन प्रश्नांवर लेखी चाचणी घेऊन मूल्यमापन करणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी मूल्यमापन", ref: "प्राचीन पंडिती काव्याचे सौंदर्य व नैतिक विचार समजले." },
+        ws: ["वामन पंडितांच्या काव्याला 'सुश्लोक वामनाचा' असे का म्हणतात?", "पाठातील श्लोकांमध्ये वामन पंडितांनी कोणता नैतिक उपदेश केला आहे?", "श्लोकातील कोणत्याही 3 संस्कृतप्रचुर शब्दांचे मराठी अर्थ लिहा.", "पंडिती काव्याची दोन प्रमुख वैशिष्ट्ये लिहा."]
+      },
+      {
+        id: "p04", no: "पद्य 4", cat: "padya", dept: "फटका (शाहिरी काव्य)", title: "फटका", author: "शाहीर : अनंत फंदी (पृ. 96–99)", method: "खड्या स्वरात गायन व बोधचर्चा",
+        obj: "शाहीर अनंत फंदी यांच्या 'बिकट वाट वहिवाट नसावी' या प्रसिद्ध फटक्यातून सन्मार्ग, प्रामाणिकपणा, संगतीचे महत्त्व व व्यावहारिक शहाणपण शिकणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "'बिकट वाट वहिवाट नसावी, धोपट मार्गा सोडू नको' या सुप्रसिद्ध ओळींवर चर्चा करून शाहिरी काव्य व 'फटका' प्रकाराची ओळख देणे.", tlm: "सुविचार पट्ट्या, फलक", cce: "तोंडी चर्चा", ref: "व्यावहारिक उपदेशाबद्दल विद्यार्थ्यांनी उत्स्फूर्त मते मांडली." },
+        e2: { skill: "श्रवण, गायन", m: "शाहिरी गायन", act: "'फटका' या कवितेचे ठसकेबाज व खड्या स्वरात गायन करून विद्यार्थ्यांकडून समूहगायन करवून घेणे.", tlm: "पाठ्यपुस्तक", cce: "गायन निरीक्षण", ref: "फटक्याच्या ठसकेबाज लयीचा आनंद मुलांनी घेतला." },
+        e3: { skill: "आकलन", m: "स्पष्टीकरण", act: "धोपट मार्ग, सज्जन संगत, व्यसन व वाईट सवयींचा त्याग, स्वकष्टाचा पैसा व समाधानी वृत्ती या उपदेशांचे विश्लेषण करणे.", tlm: "मुद्देसूद तक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "जीवनातील व्यावहारिक नीतिमूल्ये स्पष्ट झाली." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण ('बिकट वाट वहिवाट नसावी...'), विरुद्धार्थी शब्द व आजच्या काळाशी सुसंगतीवर गटचर्चा घेणे.", tlm: "वह्या, फलक", cce: "गटकार्य निरीक्षण", ref: "अनंत फंदींच्या उपदेशाचे आजचे महत्त्व मुलांनी मांडले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "कवितेतील 5 प्रमुख उपदेश व प्रश्नोत्तरांची लेखी चाचणी घेऊन मूल्यमापन करणे.", tlm: "चाचणी पत्रिका", cce: "लेखी चाचणी", ref: "सद्वर्तन, प्रामाणिकपणा व विवेकबुद्धीचे मूल्य रुजले." },
+        ws: ["'फटका' हा काव्यप्रकार कोणी रचला व त्याचे वैशिष्ट्य काय?", "'बिकट वाट वहिवाट नसावी, धोपट मार्गा सोडू नको' या ओळीचा अर्थ स्पष्ट करा.", "अनंत फंदी यांनी कोणत्या वाईट गोष्टींपासून दूर राहण्याचा सल्ला दिला आहे?", "या फटक्यातील तुम्हाला आवडलेले कोणतेही 3 व्यावहारिक उपदेश लिहा."]
+      },
+      {
+        id: "p05", no: "पद्य 5", cat: "padya", dept: "अखंड", title: "अखंड", author: "महात्मा जोतीराव फुले (पृ. 100–102)", method: "पठण व समाजप्रबोधन चर्चा",
+        obj: "महात्मा जोतीराव फुले यांच्या 'अखंड' रचनेतून सत्यशोधक विचार, शिक्षणाचे अनन्यसाधारण महत्त्व, समता व अंधश्रद्धा निर्मूलन ही मूल्ये रुजवणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "महात्मा जोतीराव फुले व सावित्रीबाई फुले यांची चित्रे दाखवून त्यांच्या सामाजिक व शैक्षणिक कार्यावर चर्चा करणे.", tlm: "महात्मा फुले चित्र, फलक", cce: "तोंडी प्रश्न", ref: "सत्यशोधक कार्याबद्दल आदरभाव व्यक्त झाला." },
+        e2: { skill: "श्रवण, पठण", m: "पठण पद्धती", act: "महात्मा फुले यांच्या 'अखंड' रचनेचे स्पष्ट, विचारगर्भ पठण करून विद्यार्थ्यांकडून समूहपठण घेणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "अखंडातील साध्या व थेट भाषेचा प्रभाव पडला." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "'अखंड' म्हणजे काय हे सांगून विद्येचे महत्त्व, मानवी समता, श्रमगौरव व सत्य आचरणाचा संदेश स्पष्ट करणे.", tlm: "फलक, शब्दपट्ट्या", cce: "चर्चा व प्रश्नोत्तर", ref: "अज्ञानाचे दुष्परिणाम व शिक्षणाची गरज पटली." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "संदर्भासह स्पष्टीकरण, समानार्थी-विरुद्धार्थी शब्द व 'महात्मा फुले यांचे शैक्षणिक कार्य' यावर 8 ओळी लेखन घेणे.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "समाजसुधारणेच्या विचारांची मांडणी छान झाली." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "अखंडावरील आकलन प्रश्न व भावार्थ लेखन घेऊन मूल्यमापन करणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी मूल्यमापन", ref: "समता, विज्ञाननिष्ठा व शिक्षणप्रेम दृढ झाले." },
+        ws: ["महात्मा जोतीराव फुले यांच्या काव्यरचनेला काय म्हणतात?", "महात्मा फुले यांनी अखंडातून शिक्षणाचे व सत्याचे महत्त्व कसे सांगितले आहे?", "सत्यशोधक समाजाची स्थापना कोणी व कोणत्या उद्देशाने केली?", "या अखंडाचा मध्यवर्ती विचार 4 ते 5 वाक्यांत लिहा."]
+      },
+      {
+        id: "p06", no: "पद्य 6", cat: "padya", dept: "भावकविता (पाठांतर*)", title: "प्रेमस्वरूप आई", author: "कवी : माधव ज्युलियन (माधव त्र्यंबक पटवर्धन, पृ. 103–105)", method: "भावपूर्ण गायन व रसास्वाद",
+        obj: "माधव ज्युलियन यांच्या अजरामर भावकवितेतून आईच्या वात्सल्यसिंधू रूपाचा गौरव अनुभवणे; कवितेचे सुरेल गायन व पाठांतर करणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "'स्वामी तिन्ही जगाचा आईविना भिकारी' या सुप्रसिद्ध ओळींचा संदर्भ देऊन आईच्या निस्वार्थ प्रेमावर चर्चा करणे.", tlm: "माधव ज्युलियन परिचय, फलक", cce: "अनुभव कथन", ref: "विद्यार्थ्यांनी आईवरील गाणी व कविता सांगितल्या." },
+        e2: { skill: "श्रवण, गायन", m: "गायन पद्धती", act: "'प्रेमस्वरूप आई! वात्सल्यसिंधू आई!' या भावगीताचे आर्त व मधुर चालीवर गायन करून विद्यार्थ्यांकडून पाठांतर व समूहगायन घेणे.", tlm: "पाठ्यपुस्तक, ध्वनिफीत", cce: "गायन निरीक्षण", ref: "संपूर्ण वर्गाने अत्यंत भावपूर्ण स्वरात कविता म्हटली." },
+        e3: { skill: "आकलन, व्याकरण", m: "स्पष्टीकरण", act: "वात्सल्यसिंधू, बोलावू तुज आता मी कोणत्या उपायी, पिल्लू व पक्षीण दृष्टान्त स्पष्ट करणे. कवितेतील रूपक व उपमा अलंकार दाखवणे.", tlm: "अलंकार व शब्दार्थ तक्ता", cce: "चर्चा व प्रश्नोत्तर", ref: "कवितेतील उत्कट मातृविरह व भावसौंदर्य समजले." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, समानार्थी शब्द (सिंधू, जननी, अश्रू) व कवितेचा रसग्रहणात्मक भावार्थ लिहून घेणे.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "रसग्रहण लेखन कौशल्य विकसित झाले." },
+        e5: { skill: "गायन, लेखन", m: "पाठांतर व लेखी", act: "कवितेचे पाठांतर ऐकणे व पाच-सहा ओळींत भावार्थ लिहिण्याची चाचणी घेणे.", tlm: "चाचणी पत्रिका", cce: "तोंडी व लेखी चाचणी", ref: "मातृभक्ती व कृतज्ञतेची भावना दृढ झाली." },
+        ws: ["कवीने आईला 'वात्सल्यसिंधू' असे का म्हटले आहे?", "आईच्या विरहाने व्याकूळ झालेल्या कवीच्या मनाची अवस्था स्पष्ट करा.", "संदर्भासह स्पष्टीकरण करा : 'प्रेमस्वरूप आई! वात्सल्यसिंधू आई!'", "कवितेचे पहिले दोन कडवे पाठांतरावरून शुद्ध व सुंदर अक्षरात लिहा."]
+      },
+      {
+        id: "p07", no: "पद्य 7", cat: "padya", dept: "ग्रामीण कविता", title: "पोया (पोळा)", author: "कवयित्री : बहिणाबाई चौधरी (पृ. 106–110)", method: "अहिराणी/खानदेशी गायन व चर्चा",
+        obj: "बहिणाबाई चौधरींच्या 'पोया' कवितेतून शेतकरी व सर्जा-राजा बैलजोडीचे जिव्हाळ्याचे नाते, शेतीसंस्कृती व अहिराणी बोलीचा गोडवा अनुभवणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "चर्चात्मक", act: "बैलपोळा सणाचे चित्र दाखवून 'सर्जा-राजा बैलांना शेतकरी कसे सजवतो व कोणता नैवेद्य दाखवतो?' यावर चर्चा करणे.", tlm: "बैलपोळा चित्र, बहिणाबाई परिचय", cce: "अनुभव कथन", ref: "विद्यार्थ्यांनी पोळा सणातील गाणी व प्रथा सांगितल्या." },
+        e2: { skill: "श्रवण, गायन", m: "गायन पद्धती", act: "बहिणाबाई चौधरींच्या 'पोया' कवितेचे अहिराणी बोलीच्या गोड ठेक्यात गायन करून विद्यार्थ्यांकडून समूहगायन घेणे.", tlm: "पाठ्यपुस्तक, ध्वनिफीत", cce: "गायन निरीक्षण", ref: "अहिराणी बोलीतील सहज सुंदर लय मुलांना आवडली." },
+        e3: { skill: "आकलन, भाषाभ्यास", m: "स्पष्टीकरण", act: "खानदेशी शब्द व त्यांचे प्रमाण मराठी अर्थ, बैलांचे वर्षभराचे कष्ट आणि पोळ्याच्या दिवशी त्यांना दिलेला सन्मान स्पष्ट करणे.", tlm: "खानदेशी-प्रमाण शब्दतक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "शेतकरी व मुक्या प्राण्यांमधील अतुट नाते समजले." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, अहिराणी शब्दांचे प्रमाण रूप व 'बैलपोळा' सणावर 8 ओळी लेखन घेणे.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "बोलीभाषेतील शब्दांचे अचूक अर्थ लिहिले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "कवितेवरील आकलन प्रश्न व भावार्थ लेखनावर चाचणी घेऊन मूल्यमापन करणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी मूल्यमापन", ref: "कृषी संस्कृती व प्राणिमात्रांबद्दल कृतज्ञता निर्माण झाली." },
+        ws: ["'पोया' या कवितेच्या कवयित्री कोण आहेत व ही कविता कोणत्या बोलीत आहे?", "पोळ्याच्या दिवशी शेतकरी आपल्या बैलांचा सन्मान कसा करतो?", "शेतकऱ्याच्या जीवनात बैलांचे महत्त्व 4 ते 5 वाक्यांत स्पष्ट करा.", "कवितेतील कोणत्याही 4 खानदेशी शब्दांचे प्रमाण मराठी अर्थ लिहा."]
+      },
+      {
+        id: "p08", no: "पद्य 8", cat: "padya", dept: "देशभक्ती कविता (पाठांतर*)", title: "आचंद्रसूर्य नांदो", author: "कवी : ग. दि. माडगूळकर (पृ. 111–113)", method: "समूहगायन व राष्ट्रीय गौरव चर्चा",
+        obj: "'आचंद्रसूर्य नांदो स्वातंत्र्य भारताचे' या गीतातून भारताच्या अखंड स्वातंत्र्याची कामना, राष्ट्रीय अभिमान व ऐक्याची भावना (मूल्य : देशभक्ती) रुजवणे; पाठांतर करणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "15 ऑगस्ट व 26 जानेवारीचे महत्त्व सांगून 'आचंद्रसूर्य' या शब्दाचा अर्थ (जोपर्यंत चंद्र व सूर्य आहेत तोपर्यंत) स्पष्ट करणे.", tlm: "भारत ध्वज चित्र, फलक", cce: "तोंडी प्रश्न", ref: "विद्यार्थ्यांमध्ये देशभक्तीचा उत्साह संचारला." },
+        e2: { skill: "श्रवण, गायन", m: "गायन पद्धती", act: "ग. दि. माडगूळकर यांच्या 'आचंद्रसूर्य नांदो' या गीताचे तालबद्ध व जोशपूर्ण गायन करून विद्यार्थ्यांकडून पाठांतर व समूहगायन घेणे.", tlm: "पाठ्यपुस्तक, ध्वनिफीत", cce: "गायन निरीक्षण", ref: "संपूर्ण वर्गाने एकसुरात देशभक्ती गीत गायले." },
+        e3: { skill: "आकलन", m: "स्पष्टीकरण", act: "भारताची अस्मिता, शांतताप्रियता, पराक्रम, हुतात्म्यांचे बलिदान आणि स्वातंत्र्य अबाधित राहण्याची प्रार्थना स्पष्ट करणे.", tlm: "शब्दपट्ट्या, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "गीतातील राष्ट्रीय मूल्यांचा आशय स्पष्ट झाला." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, समानार्थी-विरुद्धार्थी शब्द व कवितेच्या ओळी पूर्ण करणे.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "विद्यार्थ्यांनी स्वाध्याय अचूक सोडवला." },
+        e5: { skill: "गायन, लेखन", m: "पाठांतर व लेखी", act: "गीताचे पाठांतर ऐकणे व पाच-सहा ओळींत भावार्थ लिहिण्याची चाचणी घेणे.", tlm: "चाचणी पत्रिका", cce: "तोंडी व लेखी चाचणी", ref: "अखंड देशप्रेम व राष्ट्रीय जबाबदारीची जाणीव झाली." },
+        ws: ["'आचंद्रसूर्य नांदो' या शब्दांचा अर्थ काय?", "कवीने भारताच्या स्वातंत्र्याबद्दल कोणती प्रार्थना केली आहे?", "भारताच्या स्वातंत्र्याचे रक्षण करण्यासाठी विद्यार्थ्यांची भूमिका काय असावी?", "गीताचे पहिले कडवे पाठांतरावरून शुद्ध अक्षरात लिहा."]
+      },
+      {
+        id: "p09", no: "पद्य 9", cat: "padya", dept: "निसर्ग कविता", title: "हिरवळ सुंदर ते पाणी", author: "कवी : बा. भ. बोरकर (पृ. 114–117)", method: "सुरेल गायन व निसर्ग रसास्वाद",
+        obj: "सौंदर्यवादी कवी बाकीबाब बोरकर यांच्या कवितेतून कोकण-गोव्यातील हिरवळ, निळे-निर्मळ पाणी व निसर्गाच्या असीम सौंदर्याचा रसास्वाद घेणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "चर्चात्मक", act: "हिरव्यागार डोंगररांगा व खळखळणाऱ्या झऱ्याचे चित्र दाखवून 'निसर्गातील कोणती दृश्ये तुमचे मन प्रसन्न करतात?' यावर चर्चा करणे.", tlm: "कोकण निसर्गचित्र, बोरकर परिचय", cce: "तोंडी चर्चा", ref: "विद्यार्थ्यांनी निसर्गातील आवडत्या दृश्यांचे वर्णन केले." },
+        e2: { skill: "श्रवण, गायन", m: "गायन पद्धती", act: "बा. भ. बोरकरांच्या 'हिरवळ सुंदर ते पाणी' कवितेचे नादमधुर चालीवर गायन करून विद्यार्थ्यांकडून समूहगायन घेणे.", tlm: "पाठ्यपुस्तक", cce: "गायन निरीक्षण", ref: "कवितेतील शब्दनाद व रंगछटा मुलांना खूप आवडल्या." },
+        e3: { skill: "आकलन", m: "स्पष्टीकरण", act: "कवितेतील निसर्गप्रतिमा, रंगांची उधळण, नादमयता आणि निसर्गाशी एकरूप होण्याचा आनंद सोप्या शब्दांत स्पष्ट करणे.", tlm: "शब्दार्थ तक्ता, फलक", cce: "चर्चा व प्रश्नोत्तर", ref: "सौंदर्यवादी कवितेचे वैशिष्ट्य विद्यार्थ्यांना कळले." },
+        e4: { skill: "लेखन, चित्रकला", m: "गटकार्य", act: "कवितेतील विशेषणे, यमक जोड्या, संदर्भासह स्पष्टीकरण व कवितेतील निसर्गदृश्याचे चित्र रेखाटणे.", tlm: "वह्या, रंगपेटी", cce: "चित्र व लेखन तपासणी", ref: "निसर्गवर्णन व चित्रकलेतून काव्यग्रहण दिसले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "कवितेवरील आकलन प्रश्न व भावार्थ लेखनावर आधारित लेखी चाचणी घेणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी मूल्यमापन", ref: "निसर्गसौंदर्याची जाणीव व पर्यावरणप्रेम वाढले." },
+        ws: ["'हिरवळ सुंदर ते पाणी' या कवितेचे कवी कोण आहेत?", "कवीने हिरवळ आणि पाण्याचे सौंदर्य कोणत्या शब्दांत वर्णिले आहे?", "कवितेत आलेल्या कोणत्याही 4 निसर्गदर्शक शब्दांची यादी करा.", "कवितेचा भावार्थ 4 ते 5 वाक्यांत लिहा."]
+      },
+      {
+        id: "p10", no: "पद्य 10", cat: "padya", dept: "विडंबन गीत (पाठांतर*)", title: "आणिक ध्यान", author: "कवी : पु. ल. देशपांडे (पृ. 118–121)", method: "विनोदी गायन व विडंबन विश्लेषण",
+        obj: "मराठीतील 'विडंबन गीत' या विनोदी काव्यप्रकाराची ओळख करून देणे; पु. ल. देशपांडे यांच्या मार्मिक व निर्मळ विनोदाचा आनंद घेणे व पाठांतर करणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "चर्चात्मक", act: "'विडंबन (Parody) म्हणजे काय?' हे सोप्या उदाहरणाने समजावून महाराष्ट्राचे लाडके व्यक्तिमत्त्व पु. ल. देशपांडे यांचा परिचय देणे.", tlm: "पु. ल. देशपांडे चित्र, फलक", cce: "तोंडी प्रश्न", ref: "पु. ल. देशपांडे यांच्या नावानेच वर्गात आनंदी वातावरण निर्माण झाले." },
+        e2: { skill: "श्रवण, गायन", m: "विनोदी गायन", act: "'आणिक ध्यान' या विडंबन गीताचे हास्यरसपूर्ण चालीवर व हावभावांसह गायन करून विद्यार्थ्यांकडून पाठांतर व समूहगायन घेणे.", tlm: "पाठ्यपुस्तक, ध्वनिफीत", cce: "गायन निरीक्षण", ref: "विनोदी शब्दांमुळे संपूर्ण वर्ग खळखळून हसला." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "मूळ गंभीर कवितेचे विडंबन कसे केले जाते, शब्दांतील कोट्या आणि विनोदामागील सामाजिक निरीक्षण स्पष्ट करणे.", tlm: "फलक, शब्दपट्ट्या", cce: "चर्चा व प्रश्नोत्तर", ref: "विडंबन काव्याची रचना व विनोदशैली समजली." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, कवितेतील विनोदी शब्दप्रयोग शोधणे व स्वाध्याय सोडवून घेणे.", tlm: "वह्या, फलक", cce: "कृती तपासणी", ref: "विनोदी साहित्याचा आस्वाद घेता आला." },
+        e5: { skill: "गायन, लेखन", m: "पाठांतर व लेखी", act: "विडंबन गीताचे पाठांतर ऐकणे व आकलन प्रश्नांवर लेखी चाचणी घेणे.", tlm: "चाचणी पत्रिका", cce: "तोंडी व लेखी चाचणी", ref: "निर्मळ विनोदबुद्धी व आनंदी वृत्ती विकसित झाली." },
+        ws: ["'विडंबन गीत' म्हणजे काय व 'आणिक ध्यान' कोणी लिहिले आहे?", "या विडंबन गीतातील कोणती कल्पना तुम्हाला सर्वात जास्त विनोदी वाटली?", "पु. ल. देशपांडे यांच्या विनोदशैलीची दोन वैशिष्ट्ये लिहा.", "कवितेच्या कोणत्याही 4 ओळी पाठांतरावरून लिहा."]
+      },
+      {
+        id: "p11", no: "पद्य 11", cat: "padya", dept: "भावकविता", title: "माहेराची वाट", author: "कवयित्री : इंदिरा संत (पृ. 122–125)", method: "भावपूर्ण गायन व रसग्रहण",
+        obj: "इंदिरा संत यांच्या हळुवार भावकवितेतून स्त्री-मनातील माहेराची ओढ, निसर्गप्रतिमा आणि जिव्हाळ्याच्या भावनांचा रसास्वाद घेणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "चर्चात्मक", act: "'माहेरची ओढ' या विषयावरील पारंपरिक मराठी गाण्यांचा उल्लेख करून कवयित्री इंदिरा संत (बेळगावशी असलेले त्यांचे नाते) यांचा परिचय देणे.", tlm: "इंदिरा संत चित्र, ग्रामीण वाटेचे चित्र", cce: "तोंडी चर्चा", ref: "कवयित्री इंदिरा संत यांच्या साहित्याबद्दल आदर वाढला." },
+        e2: { skill: "श्रवण, गायन", m: "गायन पद्धती", act: "'माहेराची वाट' या भावकवितेचे संथ, भावपूर्ण चालीवर आदर्श गायन करून विद्यार्थ्यांकडून समूहगायन घेणे.", tlm: "पाठ्यपुस्तक", cce: "गायन निरीक्षण", ref: "कवितेतील तरल भावना विद्यार्थ्यांपर्यंत पोहोचली." },
+        e3: { skill: "आकलन", m: "स्पष्टीकरण", act: "माहेराकडे जाणारी पायवाट, वाटेवरील निसर्गचिन्हे, प्रतीक्षा आणि हळुवार स्त्री-मनाचे चित्रण सोप्या शब्दांत स्पष्ट करणे.", tlm: "फलक, शब्दपट्ट्या", cce: "चर्चा व प्रश्नोत्तर", ref: "कवितेतील सूक्ष्म भावविश्व व प्रतिमा समजल्या." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण, समानार्थी शब्द व कवितेचे रसग्रहण गटचर्चेतून वहीत लिहून घेणे.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "रसग्रहणाचे मुद्दे व्यवस्थित मांडता आले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "कवितेवरील आकलन प्रश्न व भावार्थ लेखनावर लेखी चाचणी घेणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी मूल्यमापन", ref: "संवेदनशीलता व कौटुंबिक जिव्हाळ्याचे मूल्य रुजले." },
+        ws: ["'माहेराची वाट' या कवितेच्या कवयित्री कोण आहेत?", "कवयित्रीला माहेराची वाट कशी व का प्रिय वाटते?", "कवितेत माहेराच्या वाटेवर कोणकोणती निसर्गदृश्ये वर्णिली आहेत?", "कवितेचा भावार्थ 4 ते 5 वाक्यांत लिहा."]
+      },
+      {
+        id: "p12", no: "पद्य 12", cat: "padya", dept: "सामाजिक कविता (मुक्तछंद)", title: "पाखरांनो तुम्ही", author: "कवी : रमेश तेंडुलकर (पृ. 126–129)", method: "मुक्तछंद वाचन व सामाजिक चर्चा",
+        obj: "मुक्तछंद काव्यप्रकाराची ओळख करून देणे; पाखरांच्या प्रतीकातून स्वातंत्र्य, सुरक्षित पर्यावरण व मानवी संवेदना (मूल्य : निसर्ग व स्वातंत्र्यप्रेम) समजावणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "'वृत्तबद्ध कविता व मुक्तछंद कविता यांत काय फरक असतो?' हे सांगून पक्ष्यांचे मुक्त जीवन व वाढते शहरीकरण यावर चर्चा करणे.", tlm: "उडणाऱ्या पाखरांचे चित्र, फलक", cce: "तोंडी चर्चा", ref: "मुक्तछंद कवितेबद्दल विद्यार्थ्यांना नवीन माहिती मिळाली." },
+        e2: { skill: "वाचन, श्रवण", m: "अर्थपूर्ण वाचन", act: "कवी रमेश तेंडुलकर यांच्या 'पाखरांनो तुम्ही' या मुक्तछंद कवितेचे योग्य विराम व आरोह-अवरोहासह प्रकटवाचन घेणे.", tlm: "पाठ्यपुस्तक", cce: "वाचन निरीक्षण", ref: "मुक्तछंदातील अर्थवाही वाचन मुलांना समजले." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "पाखरांना उद्देशून कवीने व्यक्त केलेली सामाजिक चिंता, निसर्गऱ्हास आणि मानवी जीवनातील हरवत चाललेले मोकळेपण स्पष्ट करणे.", tlm: "फलक, शब्दपट्ट्या", cce: "चर्चा व प्रश्नोत्तर", ref: "कवितेतील सामाजिक व पर्यावरणीय आशय कळला." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "संदर्भासह स्पष्टीकरण, कठीण शब्दांचे अर्थ व 'पक्षी आणि पर्यावरण' यावर 6 ओळी लेखन करवून घेणे.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "पर्यावरण रक्षणाबाबत संवेदनशील विचार लिहिले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "कवितेवरील आकलन प्रश्न व मध्यवर्ती कल्पना लिहिण्याची चाचणी घेणे.", tlm: "चाचणी पत्रिका", cce: "लेखी चाचणी", ref: "मुक्तछंद आकलन व सामाजिक संवेदनशीलता वाढली." },
+        ws: ["'मुक्तछंद' म्हणजे काय व 'पाखरांनो तुम्ही' या कवितेचे कवी कोण?", "कवीने पाखरांना कोणता संदेश किंवा इशारा दिला आहे?", "वाढत्या शहरीकरणामुळे निसर्ग व पक्ष्यांवर कोणता परिणाम होत आहे?", "कवितेची मध्यवर्ती कल्पना 4 ते 5 वाक्यांत लिहा."]
+      },
+      {
+        id: "p13", no: "पद्य 13", cat: "padya", dept: "दलित कविता / शाहिरी", title: "जग बदल घालुनी घाव", author: "लोकशाहीर : अण्णा भाऊ साठे (पृ. 130–131)", method: "ओजस्वी गायन व सामाजिक समता चर्चा",
+        obj: "लोकशाहीर अण्णा भाऊ साठे यांच्या क्रांतिकारक कवितेतून सामाजिक न्याय, अन्यायाविरुद्ध लढा, समता व डॉ. बाबासाहेब आंबेडकरांचा मानवतावादी संदेश रुजवणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "परिसंवाद", act: "लोकशाहीर अण्णा भाऊ साठे व डॉ. बाबासाहेब आंबेडकर यांची चित्रे दाखवून सामाजिक समतेच्या चळवळीवर चर्चा करणे.", tlm: "अण्णा भाऊ साठे चित्र, फलक", cce: "तोंडी प्रश्न", ref: "अण्णा भाऊ साठे यांच्या साहित्य व समाजकार्याबद्दल आदर जागला." },
+        e2: { skill: "श्रवण, गायन", m: "ओजस्वी गायन", act: "'जग बदल घालुनी घाव, सांगुनी गेले मज भीमराव' या स्फूर्तिदायक कवितेचे जोशपूर्ण व खड्या स्वरात गायन व समूहगायन घेणे.", tlm: "पाठ्यपुस्तक, ध्वनिफीत", cce: "गायन निरीक्षण", ref: "कवितेच्या जोशपूर्ण गायनाने वर्गात चैतन्य निर्माण झाले." },
+        e3: { skill: "आकलन", m: "विश्लेषण", act: "गुलामगिरी, विषमता व शोषणाविरुद्ध लढून समतेचे नवे जग निर्माण करण्याचा अण्णा भाऊंचा विचार सोप्या भाषेत स्पष्ट करणे.", tlm: "फलक, शब्दपट्ट्या", cce: "चर्चा व प्रश्नोत्तर", ref: "सामाजिक न्याय व समतेचे मूल्य विद्यार्थ्यांना पटले." },
+        e4: { skill: "लेखन, संभाषण", m: "गटकार्य", act: "बहुपर्यायी प्रश्न, संदर्भासह स्पष्टीकरण ('जग बदल घालुनी घाव...'), समानार्थी-विरुद्धार्थी शब्द व समतेवर 6 ओळी लेखन घेणे.", tlm: "वह्या, फलक", cce: "लेखन तपासणी", ref: "सामाजिक समतेचे विचार अचूकपणे मांडले." },
+        e5: { skill: "लेखन", m: "प्रश्नोत्तर", act: "कवितेवरील आकलन प्रश्न व संदेश लेखनावर आधारित लेखी चाचणी घेणे.", tlm: "स्वाध्याय पत्रिका", cce: "लेखी मूल्यमापन", ref: "समता, बंधुता व संवैधानिक मूल्यांची जाणीव दृढ झाली." },
+        ws: ["'जग बदल घालुनी घाव' ही कविता कोणी लिहिली आहे?", "कवीने कोणता अन्याय दूर करून नवे जग घडवण्याचे आवाहन केले आहे?", "संदर्भासह स्पष्टीकरण करा : 'जग बदल घालुनी घाव, सांगुनी गेले मज भीमराव.'", "या कवितेतून कोणता सामाजिक संदेश मिळतो?"]
+      },
+
+      /* व्याकरण, लेखन व शब्दसंग्रह */
+      {
+        id: "gr1", no: "व्याकरण", cat: "gram", dept: "व्याकरण, लेखन व शब्दसंग्रह", title: "व्याकरण, उपयोजित लेखन व शब्दसंग्रह", author: "पाठ्यपुस्तक विभाग (पृ. 132 पुढे)", method: "उद्गामी-अवगामी व्याकरण पद्धती",
+        obj: "इयत्ता 9 वीसाठी निर्धारित संधी, समास, अलंकार (उपमा, उत्प्रेक्षा, यमक, चेतनगुणोक्ती), वाक्यप्रकार, शुद्धलेखन, पत्रलेखन, कथालेखन, वृत्तान्त व निबंधलेखन कौशल्य विकसित करणे.",
+        e1: { skill: "श्रवण, संभाषण", m: "प्रश्नोत्तर", act: "पाठ्यपुस्तकातील पाठांमधून आलेली संधी, समास व अलंकारांची उदाहरणे विचारून विद्यार्थ्यांचे पूर्वज्ञान तपासणे.", tlm: "व्याकरण तक्ते, फलक", cce: "तोंडी उजळणी", ref: "विद्यार्थ्यांनी पाठांतील उदाहरणे अचूक ओळखली." },
+        e2: { skill: "वाचन, निरीक्षण", m: "उद्गामी पद्धती", act: "प्रत्येक व्याकरण घटकाची (संधी, समास, अलंकार, वाक्प्रचार) उदाहरणे फलकावर देऊन विद्यार्थ्यांकडून नियम शोधून घेणे.", tlm: "पाठ्यपुस्तक (पृ. 132), तक्ते", cce: "निरीक्षण", ref: "उदाहरणांवरून नियम समजणे सोपे झाले." },
+        e3: { skill: "आकलन, व्याकरण", m: "विश्लेषण", act: "औपचारिक-अनौपचारिक पत्रलेखन, वृत्तान्त लेखन, निबंधाची मांडणी, संधी-समास भेद व शुद्धलेखनाचे नियम सविस्तर स्पष्ट करणे.", tlm: "लेखन आराखडा तक्ता", cce: "चर्चा व प्रश्नोत्तर", ref: "उपयोजित लेखनाचे सर्व नियम स्पष्ट झाले." },
+        e4: { skill: "लेखन", m: "सराव कार्यशाळा", act: "विद्यार्थ्यांकडून संधी विग्रह, समास, अलंकार ओळखणे, पत्रलेखन, निबंधलेखन व शुद्धलेखन शब्दांचा लेखी सराव करून घेणे.", tlm: "सराव पत्रिका, वह्या", cce: "सराव तपासणी", ref: "स्वयंअभिव्यक्ती व अचूक लेखन कौशल्य सुधारले." },
+        e5: { skill: "लेखन", m: "घटक चाचणी", act: "20 गुणांची सर्वसमावेशक व्याकरण व उपयोजित लेखन चाचणी घेऊन मूल्यमापन करणे.", tlm: "व्याकरण चाचणी पत्रिका", cce: "लेखी चाचणी", ref: "भाषाशुद्धी व उपयोजित लेखनाचे उद्दिष्ट साध्य झाले." },
+        ws: ["संधी विग्रह करा : (1) राजेश्वर (2) परमेश्वर (3) मंत्रोपदेश (4) उत्तमोत्तम.", "विग्रह करून समास ओळखा : (1) रथचक्र (2) कन्यादान (3) मायबाप (4) काळोखीरात्र.", "उपमा, उत्प्रेक्षा व चेतनगुणोक्ती अलंकाराचे प्रत्येकी एक उदाहरण लिहा.", "'वाचाल तर वाचाल' किंवा 'पर्यावरण रक्षण' या विषयावर 12 ते 15 ओळी निबंध लिहा."]
+      }
+    ];
+
+    var lessonWrap = root.querySelector("#sg9mlpLessons"),
+        schoolEl = root.querySelector("#sg9mlpSchool"),
+        teacherEl = root.querySelector("#sg9mlpTeacher"),
+        yearEl = root.querySelector("#sg9mlpYear"),
+        periodsEl = root.querySelector("#sg9mlpPeriods"),
+        statusEl = root.querySelector("#sg9mlpStatus"),
+        previewArea = root.querySelector("#sg9mlpPreviewArea"),
+        paperWrap = root.querySelector("#sg9mlpPaperWrap"),
+        btnGen = root.querySelector("#sg9mlpGenerate"),
+        btnPrev = root.querySelector("#sg9mlpPreview"),
+        btnPrint = root.querySelector("#sg9mlpPrint"),
+        btnAll = root.querySelector("#sg9mlpSelectAll");
+
+    var current = null, viewMode = "plan", activeCat = "all";
+
+    function badgeHtml(cat) {
+      if (cat === "gadya") return '<span class="sg9mlp-badge sg9mlp-bGadya">गद्य</span>';
+      if (cat === "padya") return '<span class="sg9mlp-badge sg9mlp-bPadya">पद्य</span>';
+      return '<span class="sg9mlp-badge sg9mlp-bGram">व्याकरण</span>';
+    }
+
+    lessonWrap.innerHTML = "";
+    for (var i = 0; i < LESSONS.length; i++) {
+      var it = LESSONS[i];
+      var lab = document.createElement("label");
+      lab.className = "sg9mlp-lesson";
+      lab.setAttribute("data-cat", it.cat);
+      lab.innerHTML = '<input type="checkbox" class="sg9mlp-chk" value="' + it.id + '"> <span>' + badgeHtml(it.cat) + it.no + " : " + it.title + "</span>";
+      lessonWrap.appendChild(lab);
+    }
+
+    var catBtns = root.querySelectorAll(".sg9mlp-catBtn");
+    for (var c = 0; c < catBtns.length; c++) {
+      catBtns[c].addEventListener("click", function () {
+        activeCat = this.getAttribute("data-cat");
+        for (var j = 0; j < catBtns.length; j++) { catBtns[j].classList.remove("sg9mlp-catOn"); }
+        this.classList.add("sg9mlp-catOn");
+        var items = lessonWrap.querySelectorAll(".sg9mlp-lesson");
+        for (var k = 0; k < items.length; k++) {
+          items[k].style.display = (activeCat === "all" || items[k].getAttribute("data-cat") === activeCat) ? "flex" : "none";
+        }
+      });
+    }
+
+    function syncMode(m) {
+      viewMode = m;
+      var btns = root.querySelectorAll(".sg9mlp-tabBtn, .sg9mlp-miniTab");
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute("data-mode") === m) { btns[i].classList.add("sg9mlp-active"); }
+        else { btns[i].classList.remove("sg9mlp-active"); }
+      }
+      if (current) render();
+    }
+
+    var mBtns = root.querySelectorAll(".sg9mlp-tabBtn, .sg9mlp-miniTab");
+    for (var m = 0; m < mBtns.length; m++) {
+      mBtns[m].addEventListener("click", function () { syncMode(this.getAttribute("data-mode")); });
+    }
+
+    function esc(v) {
+      var d = document.createElement("div");
+      d.textContent = v == null ? "" : String(v);
+      return d.innerHTML;
+    }
+
+    function msg(t, ok) {
+      statusEl.className = "sg9mlp-status " + (ok ? "sg9mlp-ok" : "sg9mlp-warn");
+      statusEl.textContent = t;
+    }
+
+    function checkedLessons() {
+      var ids = Array.prototype.slice.call(root.querySelectorAll(".sg9mlp-chk:checked")).map(function (x) { return x.value; });
+      return LESSONS.filter(function (l) { return ids.indexOf(l.id) !== -1; });
+    }
+
+    function rowHtml(stageTitle, s) {
+      return '<tr>'
+        + '<td><div class="sg9mlp-stageTag">' + stageTitle + '</div></td>'
+        + '<td>' + esc(s.skill) + '</td>'
+        + '<td>' + esc(s.m) + '</td>'
+        + '<td>' + esc(s.act) + '</td>'
+        + '<td>' + esc(s.tlm) + '</td>'
+        + '<td>' + esc(s.cce) + '</td>'
+        + '<td class="sg9mlp-dateBox">दिनांक:<br>___/___/20__</td>'
+        + '<td>' + esc(s.ref) + '<div class="sg9mlp-reflSpace"></div></td>'
+        + '</tr>';
+    }
+
+    function render() {
+      var d = current, html = "";
+      for (var idx = 0; idx < d.lessons.length; idx++) {
+        var L = d.lessons[idx];
+        html += '<div class="sg9mlp-sheet">';
+        html += '<div class="sg9mlp-docHeader">';
+        html += '<div class="sg9mlp-school">' + esc(d.school) + '</div>';
+        html += '<div class="sg9mlp-subTitle">5E मॉडेल पाठ टाचण — इयत्ता : 9 वी | विषय : मराठी (प्रथम भाषा – माय-मराठी)</div>';
+        html += '<div class="sg9mlp-metaGrid">';
+        html += '<div><strong>शिक्षकाचे नाव :</strong> ' + esc(d.teacher) + '</div>';
+        html += '<div><strong>साहित्य प्रकार :</strong> ' + esc(L.dept) + '</div>';
+        html += '<div><strong>घटक :</strong> ' + esc(L.no) + ' – ' + esc(L.title) + '</div>';
+        html += '<div><strong>अवधी :</strong> ' + esc(d.periods) + '</div>';
+        html += '<div><strong>लेखक / कवी :</strong> ' + esc(L.author) + '</div>';
+        html += '<div><strong>अध्यापनाचे विधान :</strong> ' + esc(L.method) + '</div>';
+        html += '<div><strong>सुरुवातीची तारीख :</strong> ___/___/20__</div>';
+        html += '<div><strong>समाप्तीची तारीख :</strong> ___/___/20__</div>';
+        html += '</div></div>';
+
+        html += '<div class="sg9mlp-objBox"><strong>अध्यापनाचे उद्दिष्ट (शैक्षणिक वर्ष ' + esc(d.year) + ') :</strong> ' + esc(L.obj) + '</div>';
+
+        html += '<table class="sg9mlp-table">';
+        html += '<colgroup><col style="width:11%"><col style="width:9%"><col style="width:10%"><col style="width:28%"><col style="width:12%"><col style="width:10%"><col style="width:8%"><col style="width:12%"></colgroup>';
+        html += '<thead><tr><th>टप्पे (5E)</th><th>भाषिक कौशल्ये</th><th>अध्यापन पद्धती</th><th>अध्यापन सुकर कृती</th><th>अध्ययन / अध्यापन सामग्री</th><th>मूल्यमापन तंत्र व साधन</th><th>तारीख</th><th>स्व-अवलोकन</th></tr></thead><tbody>';
+        html += rowHtml("1. कार्यमग्नता<br>(पूर्वज्ञान)", L.e1);
+        html += rowHtml("2. अनुभव<br>आदान-प्रदान", L.e2);
+        html += rowHtml("3. विश्लेषण", L.e3);
+        html += rowHtml("4. विस्तारीकरण", L.e4);
+        html += rowHtml("5. मूल्यमापन", L.e5);
+        html += '</tbody></table>';
+
+        html += '<div class="sg9mlp-signRow">';
+        html += '<div class="sg9mlp-signCol"><div class="sg9mlp-signLine"></div>दिनांक : _____ / _____ / 20____</div>';
+        html += '<div class="sg9mlp-signCol"><div class="sg9mlp-signLine"></div>विषय शिक्षकाची सही</div>';
+        html += '<div class="sg9mlp-signCol"><div class="sg9mlp-signLine"></div>मुख्याध्यापकाची सही व शिक्का</div>';
+        html += '</div>';
+        html += '<div class="sg9mlp-watermark">SmartGuruji</div>';
+        html += '</div>';
+
+        if (viewMode === "plan_ws") {
+          html += '<div class="sg9mlp-sheet">';
+          html += '<div class="sg9mlp-docHeader">';
+          html += '<div class="sg9mlp-school">' + esc(d.school) + '</div>';
+          html += '<div class="sg9mlp-subTitle">विद्यार्थी स्वाध्याय / मूल्यमापन कार्यपत्रिका — इयत्ता 9 वी मराठी (माय-मराठी)</div>';
+          html += '<div class="sg9mlp-metaGrid">';
+          html += '<div><strong>घटक :</strong> ' + esc(L.no) + ' – ' + esc(L.title) + '</div>';
+          html += '<div><strong>साहित्य प्रकार :</strong> ' + esc(L.dept) + '</div>';
+          html += '<div><strong>विद्यार्थ्याचे नाव :</strong> ___________________</div>';
+          html += '<div><strong>दिनांक :</strong> ___/___/20__</div>';
+          html += '</div></div>';
+          html += '<div class="sg9mlp-wsTitle">वर्गकार्य व घटक चाचणी स्वाध्याय</div>';
+          for (var q = 0; q < L.ws.length; q++) {
+            html += '<div class="sg9mlp-wsQ">' + (q + 1) + '. ' + esc(L.ws[q]) + '</div>';
+            html += '<div class="sg9mlp-wsLine"></div><div class="sg9mlp-wsLine"></div>';
+          }
+          html += '<div class="sg9mlp-signRow">';
+          html += '<div class="sg9mlp-signCol"><div class="sg9mlp-signLine"></div>गुण / श्रेणी : _________</div>';
+          html += '<div class="sg9mlp-signCol"><div class="sg9mlp-signLine"></div>विषय शिक्षकाची सही</div>';
+          html += '<div class="sg9mlp-signCol"><div class="sg9mlp-signLine"></div>मुख्याध्यापक / पालक सही</div>';
+          html += '</div>';
+          html += '<div class="sg9mlp-watermark">SmartGuruji</div>';
+          html += '</div>';
+        }
+      }
+      paperWrap.innerHTML = html;
+    }
+
+    btnGen.addEventListener("click", function (e) {
+      e.preventDefault();
+      var sel = checkedLessons();
+      if (!sel.length) {
+        msg("कृपया किमान एक पाठ किंवा कविता निवडा.", false);
+        alert("कृपया किमान एक पाठ किंवा कविता निवडा.");
+        return;
+      }
+      current = {
+        school: schoolEl.value.trim() || "सरकारी मराठी माध्यमिक शाळा",
+        teacher: teacherEl.value.trim() || "_______________________",
+        year: yearEl.value.trim() || "2026-27",
+        periods: periodsEl.value,
+        lessons: sel
+      };
+      render();
+      previewArea.style.display = "block";
+      btnPrev.disabled = false;
+      btnPrint.disabled = false;
+      msg(sel.length + " घटकांचे 5E पाठ टाचण यशस्वीरीत्या तयार झाले आहे. Print / Save PDF करा (Landscape).", true);
+      setTimeout(function () {
+        try { previewArea.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        catch (err) { previewArea.scrollIntoView(); }
+      }, 60);
+    });
+
+    btnAll.addEventListener("click", function () {
+      var vis = Array.prototype.slice.call(lessonWrap.querySelectorAll(".sg9mlp-lesson")).filter(function (el) { return el.style.display !== "none"; });
+      var allOn = vis.every(function (el) { return el.querySelector(".sg9mlp-chk").checked; });
+      vis.forEach(function (el) { el.querySelector(".sg9mlp-chk").checked = !allOn; });
+    });
+
+    btnPrev.addEventListener("click", function () {
+      if (!current) return;
+      try { previewArea.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (err) { previewArea.scrollIntoView(); }
+    });
+
+    btnPrint.addEventListener("click", function () {
+      if (!current) {
+        alert("प्रथम पाठ टाचण तयार करा.");
+        return;
+      }
+      var originalTitle = document.title;
+      document.title = "Class-9-Marathi-5E-Lesson-Plan-SmartGuruji";
+      window.print();
+      setTimeout(function () {
+        document.title = originalTitle;
+      }, 1500);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSg9MarLp);
+  } else {
+    initSg9MarLp();
+  }
+})();
+</script>
+
+</body>
+</html>
